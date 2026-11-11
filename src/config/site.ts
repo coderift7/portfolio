@@ -1,5 +1,6 @@
 import projectsData from "../../content/projects.json";
 import faqData from "../../content/faq.json";
+import { appDevelopment } from "./app-development";
 
 export const siteUrl = "https://hoeger.dev";
 
@@ -16,14 +17,14 @@ export const siteConfig = {
   meta: {
     title: "Michael Höger – Webseiten, die Ihnen Kunden bringen",
     description:
-      "Webseiten für Arztpraxen, Therapeuten, Handwerker, Landwirte, Coaches und Berater — gefunden bei Google und ChatGPT. Kostenlose Erstberatung.",
+      "App-Entwicklung und Webdesign von Michael Höger. Individuelle Apps für Unternehmen und Selbstständige sowie Webseiten, die bei Google und ChatGPT gefunden werden.",
   },
 
   hero: {
     greeting: "Hallo, ich bin Michael",
     headline: "Ihre nächsten Kunden\nsuchen Sie gerade.",
     subheadline:
-      "Die Frage ist nur: Finden sie Sie — oder Ihre Konkurrenz? Ich baue Webseiten für Arztpraxen, Handwerker, Landwirte, Coaches und Berater, die bei Google und sogar bei ChatGPT gefunden werden — als Webdesign im Abo, ohne Überraschungen. Damit Anfragen kommen, ohne dass Sie etwas dafür tun müssen.",
+      "Die Frage ist nur: Finden sie Sie — oder Ihre Konkurrenz? Ich baue Webseiten für Arztpraxen, Handwerker, Landwirte, Coaches und Berater, die bei Google und sogar bei ChatGPT gefunden werden — als Webdesign im Abo, ohne Überraschungen. Damit Anfragen kommen, ohne dass Sie etwas dafür tun müssen. Für Unternehmen und Selbstständige entwickle ich auch individuelle Apps.",
     cta: "Kostenlos beraten lassen",
     ctaSecondary: "Briefing starten",
   },
@@ -53,6 +54,12 @@ export const siteConfig = {
   },
 
   services: [
+    {
+      icon: "Smartphone",
+      title: appDevelopment.title,
+      description: appDevelopment.summary,
+      href: appDevelopment.href,
+    },
     {
       icon: "Globe",
       title: "Ihre neue Webseite",
@@ -117,13 +124,17 @@ export const siteConfig = {
       "Vielen Dank für Ihre Nachricht! Ich melde mich persönlich bei Ihnen — spätestens in 24 Stunden.",
   },
 
-  faq: faqData.items,
+  faq: [
+    { question: appDevelopment.question, answer: appDevelopment.answer },
+    ...faqData.items,
+  ],
 
   nav: [
     {
       label: "Leistungen & Preise",
       href: "/preise/",
       children: [
+        { label: appDevelopment.title, href: appDevelopment.href },
         { label: "Website-Check", href: "/website-check/" },
         { label: "Zeitfresser-Check", href: "/zeitfresser-check/" },
         { label: "Texterstellung", href: "/texterstellung/" },

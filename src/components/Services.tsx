@@ -1,12 +1,14 @@
 "use client";
 
-import { Globe, Zap, Search, Share2, ShieldCheck, Bot, HeartHandshake } from "lucide-react";
+import Link from "next/link";
+import { Smartphone, Globe, Zap, Search, Share2, ShieldCheck, Bot, HeartHandshake } from "lucide-react";
 import { motion } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { Reveal, StaggerContainer, StaggerItem } from "./Motion";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Globe,
+  Smartphone,
   Zap,
   Search,
   Share2,
@@ -28,8 +30,7 @@ export default function Services() {
               So werden Sie online gefunden
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Alles aus einer Hand — von der Webseite bis zur ersten
-              Kundenanfrage.
+              Individuelle Apps und Webseiten für Ihr Unternehmen.
             </p>
           </div>
         </Reveal>
@@ -58,6 +59,14 @@ export default function Services() {
                   <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
                     {service.description}
                   </p>
+                  {service.href && (
+                    <Link
+                      href={service.href}
+                      className="mt-4 inline-block font-semibold text-foreground underline underline-offset-4"
+                    >
+                      Mehr zur App-Entwicklung
+                    </Link>
+                  )}
                 </motion.div>
               </StaggerItem>
             );

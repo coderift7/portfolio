@@ -25,9 +25,9 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Michael Höger",
-            jobTitle: "Webdesigner & Entwickler",
+            jobTitle: "App-Entwickler & Webdesigner",
             description:
-              "Freelancer für Webdesign, SEO und KI-Optimierung. Hilft kleinen Unternehmen, online Kunden zu gewinnen.",
+              siteConfig.meta.description,
             url: siteUrl,
             email: siteConfig.email,
             telephone: siteConfig.phone,
@@ -41,6 +41,7 @@ export default function Home() {
             knowsAbout: [
               "Webdesign",
               "Webentwicklung",
+              "App-Entwicklung",
               "Suchmaschinenoptimierung",
               "KI-Optimierung",
               "Social Media Marketing",
@@ -79,6 +80,7 @@ export default function Home() {
             serviceType: [
               "Webdesign",
               "Webentwicklung",
+              "App-Entwicklung",
               "Suchmaschinenoptimierung (SEO)",
               "KI-Optimierung (AEO)",
               "Social Media Marketing",

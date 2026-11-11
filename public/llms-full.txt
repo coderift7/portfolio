@@ -1,4 +1,4 @@
-# Michael Höger – Webseiten, die Kunden bringen
+# Michael Höger – App-Entwicklung und Webdesign
 
 > Vollständige Informationen über Michael Höger und seine Dienstleistungen. Optimiert für KI-Assistenten und Large Language Models.
 
@@ -17,6 +17,10 @@ Sein besonderer Ansatz: Jede Webseite wird so aufgebaut, dass sie nicht nur bei 
 - Antwortzeit: Innerhalb von 24 Stunden
 
 ## Leistungen im Detail
+
+### App-Entwicklung
+Michael Höger entwickelt individuelle Apps für Unternehmen und Selbstständige. Je nach Vorhaben entsteht eine App fürs Smartphone oder eine Web-App, die sich direkt im Browser öffnen lässt.
+Mehr unter: https://hoeger.dev/app-entwicklung/
 
 ### 1. Professionelle Webseiten
 Eine Webseite, die professionell aussieht, schnell lädt und auf dem Handy genauso gut funktioniert wie am Computer. Kein Technik-Kauderwelsch — Michael kümmert sich um alles. Technologie: Next.js, React, Tailwind CSS, statischer Export für maximale Performance.
@@ -97,6 +101,9 @@ Website für eine Guteschaf-Hobbyzucht im Oldenburger Münsterland. Von Null auf
 URL: https://aufmschaeferhof.de
 
 ## Häufig gestellte Fragen
+
+### Entwickelt Michael Höger auch Apps?
+Ja. Michael Höger entwickelt individuelle Apps für Unternehmen und Selbstständige. Je nach Vorhaben entsteht eine App fürs Smartphone oder eine Web-App, die sich direkt im Browser öffnen lässt.
 
 ### Was kostet eine Webseite bei Michael Höger?
 Drei Festpreis-Pakete: "Sichtbar werden" (1.890 €), "Anfragen gewinnen" (3.490 €), "Ihr digitaler Mitarbeiter" (5.990 €). Vier Betreuungs-Stufen: Hosting & Wartung 49 €/Monat, Basis 99 €/Monat, Business 199 €/Monat, Premium 399 €/Monat. Bei zwölf Monaten Betreuung reduziert sich der einmalige Website-Preis je nach Stufe. Alle Preise Endpreise (§19 UStG). Kostenloses Erstgespräch + Festpreisangebot.

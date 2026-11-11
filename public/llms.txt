@@ -1,4 +1,4 @@
-# Michael Höger – Webseiten, die Kunden bringen
+# Michael Höger – App-Entwicklung und Webdesign
 
 > Michael Höger hilft kleinen Unternehmen und Selbstständigen in Deutschland, online sichtbar zu werden und neue Kunden zu gewinnen. Er baut Webseiten, die nicht nur bei Google, sondern auch von KI-Assistenten wie ChatGPT gefunden werden.
 
@@ -7,6 +7,10 @@
 Michael Höger erstellt professionelle Webseiten für kleine Unternehmen — Handwerker, Arztpraxen, Umzugsunternehmen, Gastronomie und andere lokale Dienstleister. Sein besonderer Ansatz: Jede Webseite wird so aufgebaut, dass sie von Google UND von KI-Chatbots gefunden und empfohlen wird.
 
 ## Leistungen
+
+### App-Entwicklung
+Michael Höger entwickelt individuelle Apps für Unternehmen und Selbstständige. Je nach Vorhaben entsteht eine App fürs Smartphone oder eine Web-App, die sich direkt im Browser öffnen lässt.
+Mehr unter: https://hoeger.dev/app-entwicklung/
 
 ### Webseiten, die Kunden bringen
 Professionelle, schnelle Webseiten, die auf Handy und Computer gleich gut aussehen. Alles aus einer Hand — ohne Technik-Kauderwelsch.
@@ -40,6 +44,9 @@ Michael Höger gibt eine 100%-Zufriedenheitsgarantie. Wenn das Ergebnis nicht pa
 - Antwortzeit: Innerhalb von 24 Stunden
 
 ## Häufig gestellte Fragen
+
+### Entwickelt Michael Höger auch Apps?
+Ja. Michael Höger entwickelt individuelle Apps für Unternehmen und Selbstständige. Je nach Vorhaben entsteht eine App fürs Smartphone oder eine Web-App, die sich direkt im Browser öffnen lässt.
 
 ### Was kostet eine Webseite bei Michael Höger?
 Drei Festpreis-Pakete: "Sichtbar werden" (1.890 €), "Anfragen gewinnen" (3.490 €), "Ihr digitaler Mitarbeiter" (5.990 €). Vier Betreuungs-Stufen: Hosting & Wartung 49 €/Monat, Basis 99 €/Monat, Business 199 €/Monat, Premium 399 €/Monat. Bei zwölf Monaten Betreuung reduziert sich der einmalige Website-Preis je nach Stufe; die jeweiligen Endpreise stehen auf der Preisseite. Zusätzliche Arbeit kostet 99 €/Stunde in 15-Minuten-Schritten. Alle Preise sind Endpreise (§19 UStG). Kostenloses Erstgespräch + Festpreisangebot.

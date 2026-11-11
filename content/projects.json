@@ -41,6 +41,19 @@
       "color": "#16181D",
       "url": "/demo/hantel/",
       "isReal": false
+    },
+    {
+      "title": "Café Morgenlicht",
+      "image": "cafe-morgenlicht",
+      "category": "Demo-Projekt · Webseite mit CMS",
+      "description": "Ein fiktives Café als Beispiel dafür, wie sich Texte, Bilder und Öffnungszeiten einer Webseite selbst pflegen lassen.",
+      "tags": [
+        "Sanity CMS",
+        "Mobil optimiert"
+      ],
+      "color": "#5B2229",
+      "url": "/demo/cafe/",
+      "isReal": false
     }
   ]
 }
