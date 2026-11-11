@@ -5,19 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#f7f3e9">
-    <meta name="description" content="Café Morgenlicht ist ein fiktives Café für eine Sanity-CMS-Demo.">
+    <meta name="description" content="Eine fiktive Café-Webseite, auf der du das Bearbeiten von Inhalten ausprobieren kannst.">
     <link rel="icon" href="data:,">
-    <title>Café Morgenlicht · Sanity-Demo</title>
+    <title>Café Morgenlicht · Bearbeiten ausprobieren</title>
     <script type="module" crossorigin src="./assets/index-CDLMCPWc.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DETmhsOd.css">
+    <link rel="stylesheet" href="./editor.css">
+    <script type="module" src="./editor.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt</a>
     <div class="demo-bar">
       <div class="frame demo-inner">
-        <span>Sanity-Demo</span>
+        <span>CMS-Übungsdemo</span>
         <p id="cms-status" role="status">Beispielinhalte</p>
-        <a id="studio-link" hidden>Im Studio bearbeiten ↗</a>
+        <button type="button" class="practice-trigger" aria-haspopup="dialog">Bearbeiten ausprobieren</button>
       </div>
     </div>
 
@@ -66,5 +68,26 @@ Montag geschlossen</p>
       </div>
     </footer>
 
+    <dialog class="practice-dialog" aria-labelledby="practice-title" aria-describedby="practice-note">
+      <form id="practice-form">
+        <h2 id="practice-title">Café bearbeiten</h2>
+        <p id="practice-note">Probiere Änderungen aus. Sie sind nur in diesem Tab sichtbar und gehen beim Neuladen verloren.</p>
+
+        <label for="practice-heading">Überschrift</label>
+        <input id="practice-heading" name="heading" required maxlength="72" autofocus>
+
+        <label for="practice-intro">Einleitung</label>
+        <textarea id="practice-intro" name="intro" rows="3" required maxlength="240"></textarea>
+
+        <label for="practice-hours">Öffnungszeiten</label>
+        <textarea id="practice-hours" name="hours" rows="3" required maxlength="220"></textarea>
+
+        <div class="practice-actions">
+          <button type="submit" class="practice-primary">Vorschau aktualisieren</button>
+          <button type="button" id="practice-close">Schließen</button>
+        </div>
+        <button type="button" id="practice-reset" class="practice-reset">Beispiel wiederherstellen</button>
+      </form>
+    </dialog>
   </body>
 </html>

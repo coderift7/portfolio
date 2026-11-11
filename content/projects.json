@@ -45,10 +45,9 @@
     {
       "title": "Café Morgenlicht",
       "image": "cafe-morgenlicht",
-      "category": "Demo-Projekt · Webseite mit CMS",
-      "description": "Ein fiktives Café als Beispiel dafür, wie sich Texte, Bilder und Öffnungszeiten einer Webseite selbst pflegen lassen.",
+      "category": "Demo-Projekt · CMS-Übung",
+      "description": "Auf dieser fiktiven Café-Webseite können Sie Texte und Öffnungszeiten ändern und das Ergebnis sofort sehen.",
       "tags": [
-        "Sanity CMS",
         "Mobil optimiert"
       ],
       "color": "#5B2229",

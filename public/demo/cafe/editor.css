@@ -1,0 +1,89 @@
+.practice-trigger,
+.practice-actions button,
+.practice-reset {
+  min-height: 2.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.practice-trigger {
+  margin-left: auto;
+  padding: .4rem .8rem;
+  border: 1px solid var(--paper);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--paper);
+  font-weight: 650;
+}
+
+.practice-trigger:hover,
+.practice-actions button:not(.practice-primary):hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.practice-dialog {
+  width: min(34rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1rem, 5vw, 1.8rem);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.practice-dialog::backdrop { background: #352726c2; }
+.practice-dialog h2 { font-size: clamp(2.4rem, 6vw, 3.2rem); }
+.practice-dialog p { margin-top: .6rem; margin-bottom: 1.1rem; line-height: 1.5; }
+.practice-dialog label { display: block; margin-top: .9rem; font-weight: 700; }
+
+.practice-dialog input,
+.practice-dialog textarea {
+  display: block;
+  width: 100%;
+  margin-top: .3rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--muted);
+  border-radius: .35rem;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+}
+
+.practice-dialog textarea { resize: vertical; }
+.practice-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.2rem; }
+
+.practice-actions button {
+  padding: .45rem .85rem;
+  border: 1px solid var(--wine);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--wine);
+  font-weight: 650;
+}
+
+.practice-actions .practice-primary { background: var(--wine); color: var(--paper); }
+
+.practice-reset {
+  padding: .35rem 0;
+  margin-top: .4rem;
+  border: 0;
+  background: transparent;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.practice-trigger:focus-visible,
+.practice-dialog :is(button, input, textarea):focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+}
+
+.practice-trigger:focus-visible { outline-color: var(--paper); }
+
+@media (max-width: 30rem) {
+  .demo-inner { gap: .4rem .85rem; }
+  .practice-trigger { margin-left: 0; }
+}
