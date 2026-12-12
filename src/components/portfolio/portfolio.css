@@ -2221,6 +2221,32 @@ html[lang=en] .portfolio.thanks h1 {
   display: block;
 }
 
+.portfolio .photo-note {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.portfolio .photo-note a {
+  display: inline-block;
+  vertical-align: baseline;
+  padding-block: 2px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portfolio .photo-note svg {
+  display: inline;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
 .portfolio .about .button {
   margin-top: 22px;
 }

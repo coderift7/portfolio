@@ -48,6 +48,24 @@ test("the English homepage separates the product links from their social account
   await expect(about.getByRole("link", { name: "CC BY-SA 3.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/3.0/");
 });
 
+test("the family postcard links to the original scan in both languages", async ({ page }) => {
+  for (const en of [false, true]) {
+    await page.goto(en ? "/en/" : "/");
+    const music = page.locator("#ueber-mich .about-music");
+    await expect(music).toContainText("Musikverein Polch");
+    await expect(music).toContainText(en ? "circa 1910" : "um 1910");
+    await expect(music).toContainText(en ? "Restored and colourised with AI" : "Mit KI restauriert und koloriert");
+    const photo = music.getByRole("img");
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveAttribute("src", "/images/portfolio/orchester-hoeger-farbe.webp");
+    await expect.poll(() => photo.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(996);
+    const original = music.getByRole("link", { name: en ? "View original" : "Original ansehen" });
+    await expect(original).toHaveAttribute("href", "/images/portfolio/orchester-hoeger.jpg");
+    await expect(original).toHaveAttribute("target", "_blank");
+    await expect(original).toHaveAttribute("rel", /noopener/);
+  }
+});
+
 test("the gallery opens on the viewport’s visible screenshot", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Body Process vergrößern" }).click();

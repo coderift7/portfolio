@@ -181,19 +181,29 @@ function About({ lang }: { lang: Language }) {
       <div className="about-row about-music">
         <div>
           <p>{en
-            ? "And then there’s music. My first drum kit was in my parents’ kitchen. I was about four, and all I needed were a few pots and two wooden spoons. Later, I played clarinet in a community band."
-            : "Und dann ist da noch die Musik. Mein erstes Schlagzeug stand in der Küche meiner Eltern. Ich war ungefähr vier und brauchte dafür nur ein paar Töpfe und zwei Kochlöffel. Später habe ich im Musikverein Klarinette gespielt."}</p>
+            ? "And then there’s music. My first drum kit was in my parents’ kitchen. I was about four, and all I needed were a few pots and two wooden spoons. Later I learned to read music and play the clarinet. When I was about twelve or thirteen, I played in the local band, Musikverein Polch e. V."
+            : "Und dann ist da noch die Musik. Mein erstes Schlagzeug stand in der Küche meiner Eltern. Ich war ungefähr vier und brauchte dafür nur ein paar Töpfe und zwei Kochlöffel. Später lernte ich Noten lesen und Klarinette spielen. Mit etwa zwölf oder dreizehn spielte ich im Musikverein Polch e. V."}</p>
           <InquiryButton>{en ? "Get in touch" : "Kontakt aufnehmen"}</InquiryButton>
         </div>
         <figure>
           <Image
-            src={imageRoot + "orchester-hoeger.jpg"}
-            width={1008}
-            height={1597}
-            alt={en ? "Historic postcard of the H. Höger family’s women’s salon orchestra" : "Historische Postkarte mit dem Salon-Damen-Orchester der Familie H. Höger"}
+            src={imageRoot + "orchester-hoeger-farbe.webp"}
+            width={996}
+            height={1579}
+            alt={en ? "Four women from the H. Höger family orchestra with two violins and a cello" : "Vier Musikerinnen des Familienorchesters Höger mit zwei Geigen und einem Cello"}
             loading="lazy"
           />
-          <figcaption>{en ? "H. Höger family salon orchestra, circa 1910 · Family archive" : "Salon-Damen-Orchester Familie H. Höger, um 1910 · Familienarchiv"}</figcaption>
+          <figcaption>
+            {en ? "H. Höger family salon orchestra, circa 1910 · Family archive" : "Salon-Damen-Orchester Familie H. Höger, um 1910 · Familienarchiv"}
+            <span className="photo-note">
+              {en ? "Restored and colourised with AI" : "Mit KI restauriert und koloriert"}
+              {" · "}
+              <a href={imageRoot + "orchester-hoeger.jpg"} target="_blank" rel="noopener noreferrer">
+                {en ? "View original" : "Original ansehen"}
+                <ArrowUpRight aria-hidden="true" size={14} />
+              </a>
+            </span>
+          </figcaption>
         </figure>
       </div>
     </section>
