@@ -193,7 +193,7 @@ function About({ lang }: { lang: Language }) {
             alt={en ? "Historic postcard of the H. Höger family’s women’s salon orchestra" : "Historische Postkarte mit dem Salon-Damen-Orchester der Familie H. Höger"}
             loading="lazy"
           />
-          <figcaption>{en ? "H. Höger family salon orchestra · Family archive" : "Salon-Damen-Orchester Familie H. Höger · Familienarchiv"}</figcaption>
+          <figcaption>{en ? "H. Höger family salon orchestra, circa 1910 · Family archive" : "Salon-Damen-Orchester Familie H. Höger, um 1910 · Familienarchiv"}</figcaption>
         </figure>
       </div>
     </section>
