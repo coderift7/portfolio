@@ -14,7 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import FitnessFaq, { type FaqItem } from "../fuer-fitness/FitnessFaq";
+import FitnessFaq, { type FaqItem } from "@/components/FitnessFaq";
 import { siteConfig, siteUrl } from "@/config/site";
 
 const pageTitle = "Zeitfresser-Check";

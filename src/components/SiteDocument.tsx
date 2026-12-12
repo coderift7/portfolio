@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 import { siteConfig } from "@/config/site";
 import CookieBanner from "@/components/CookieBanner";
 import MetaPixel from "@/components/MetaPixel";
 import Analytics from "@/components/Analytics";
 import ScrollTrackerLoader from "@/components/ScrollTrackerLoader";
-import AnnouncementBanner from "@/components/AnnouncementBanner";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { siteUrl } from "@/config/site";
 
 const inter = Inter({
@@ -30,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   title: siteConfig.meta.title,
   description: siteConfig.meta.description,
   metadataBase: new URL(siteUrl),
@@ -83,28 +80,27 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+export default function SiteDocument({
+  lang = "de",
   children,
 }: Readonly<{
   children: React.ReactNode;
+  lang?: "de" | "en";
 }>) {
   return (
-    <html lang="de" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      {/* eslint-disable-next-line @next/next/no-head-element -- This component renders the App Router root document. */}
       <head>
-        {/* Theme detection — runs before paint to prevent flash */}
+        {/* Apply the saved theme before first paint. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}})()`,
           }}
         />
-        {/* Seitenspezifische JSON-LD-Schemas werden in den jeweiligen page.tsx gerendert, nicht global. */}
       </head>
       <body className="antialiased">
-        <AnnouncementBanner />
-        <Header />
         {children}
-        <Footer />
-        <CookieBanner />
+        <CookieBanner lang={lang} />
         <MetaPixel />
         <Analytics />
         <ScrollTrackerLoader />

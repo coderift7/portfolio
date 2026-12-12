@@ -9,6 +9,7 @@ const isMobileChrome = (projectName: string) => projectName === "mobile-chrome";
 test.describe("Cookie Consent Banner", () => {
   test.beforeEach(async ({ context }) => {
     await context.clearCookies();
+    await context.route("https://analytics.hoeger.dev/**", (route) => route.fulfill({ contentType: "application/javascript", body: "" }));
   });
 
   test("shows banner on first visit", async ({ page }) => {

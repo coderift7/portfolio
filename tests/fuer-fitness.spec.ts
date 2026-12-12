@@ -90,15 +90,11 @@ test.describe("/fuer-fitness/", () => {
   test("renders hero, sections and form", async ({ page }) => {
     const res = await page.goto("/fuer-fitness/");
     expect(res?.status()).toBe(200);
-    await expect(page.locator("h1")).toContainText("Ihre Website soll");
-    await expect(page.locator("h1")).toContainText("Vertrauen schaffen");
-    await expect(page.locator("main")).toContainText("Für Personal Trainer");
-    await expect(page.getByRole("heading", { level: 2, name: /Vier Dinge/ })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Was Sie bekommen" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "So einfach geht es" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: /Body Process/ })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Gut zu wissen" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "Kostenlosen Website-Check anfordern" })).toBeVisible();
+    await expect(page.locator("h1")).toHaveText("Vom Trainingsangebot zum ersten Gespräch");
+    await expect(page.getByRole("heading", { name: "So finden Kunden das passende Training." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Sie haben schon eine Website?" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Gut zu wissen" })).toBeVisible();
+    await expect(page.getByRole("form", { name: "Ihre Website" })).toBeVisible();
     await expect(page.locator("main#main")).toHaveCount(1);
   });
 
@@ -136,15 +132,14 @@ test.describe("/fuer-fitness/", () => {
     await page.goto("/fuer-fitness/");
     const section = page.locator("#pruefpunkte");
     await expect(section.getByRole("heading", { level: 3 })).toHaveText([
-      "Ladezeit und Handy-Tauglichkeit",
-      "Für alle nutzbar",
+      "Ladezeit auf dem Handy",
       "Bei Google gefunden werden",
-      "Sichere Verbindung und kaputte Links",
+      "Sichere Verbindung",
+      "Nutzbarkeit",
       "Pflichtangaben auffindbar",
+      "Links und Bilder",
     ]);
-    await expect(section).toContainText("Den Inhalt prüfen wir nicht rechtlich.");
-    await expect(section).toContainText("Was der Check nicht ist");
-    await expect(section).toContainText("keine Rechtsprüfung");
+    await expect(section).toContainText("ohne rechtliche Prüfung der Inhalte");
   });
 
   test("form fields have visible labels, required marks and hints", async ({ page }) => {
@@ -159,7 +154,7 @@ test.describe("/fuer-fitness/", () => {
     await expect(email).toHaveAttribute("required", "");
     await expect(name).toBeVisible();
     await expect(name).not.toHaveAttribute("required", "");
-    await expect(page.getByText("Felder mit * sind Pflichtfelder.")).toBeVisible();
+    await expect(page.getByText("Mit * markierte Felder sind Pflichtfelder.")).toBeVisible();
     await expect(page.getByText("Ohne www geht es auch.")).toBeVisible();
   });
 
@@ -179,10 +174,10 @@ test.describe("/fuer-fitness/", () => {
     for (const id of expected.slice(1)) {
       await page.keyboard.press("Tab");
       // Links inside labels sit between checkboxes; skip them.
-      let active = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+      let active = await page.evaluate(() => document.activeElement?.getAttribute('name') || document.activeElement?.tagName);
       while (active === "A") {
         await page.keyboard.press("Tab");
-        active = await page.evaluate(() => document.activeElement?.id || document.activeElement?.tagName);
+        active = await page.evaluate(() => document.activeElement?.getAttribute('name') || document.activeElement?.tagName);
       }
       expect(active).toBe(id);
     }
@@ -202,13 +197,14 @@ test.describe("/fuer-fitness/", () => {
     const recorded = await installApiMocks(page);
     await page.getByRole("button", { name: "Kostenlosen Website-Check anfordern" }).click();
 
-    await expect(page.locator('form [role="alert"]')).toContainText("Bitte prüfen Sie 3 Felder.");
-    await expect(page.locator("#url-error")).toHaveText("Bitte tragen Sie die Adresse Ihrer Website ein.");
-    await expect(page.locator("#email-error")).toContainText("Bitte tragen Sie Ihre E-Mail-Adresse ein");
-    await expect(page.locator("#privacy-error")).toContainText("Bitte bestätigen Sie die Datenschutzerklärung");
-    await expect(page.locator("#url")).toHaveAttribute("aria-invalid", "true");
-    await expect(page.locator("#url")).toHaveAttribute("aria-describedby", "url-error url-hint");
-    await expect(page.locator("#url")).toBeFocused();
+    await expect(page.locator('.check-form [role="alert"]')).toHaveCount(3);
+    await expect(page.locator('[id$="-url-error"]')).toHaveText("Bitte tragen Sie die Adresse Ihrer Website ein.");
+    await expect(page.locator('[id$="-email-error"]')).toContainText("Bitte tragen Sie Ihre E-Mail-Adresse ein");
+    await expect(page.locator('[id$="-privacy-error"]')).toContainText("Bitte bestätigen Sie die Datenschutzerklärung");
+    const url = page.locator('input[name="url"]');
+    await expect(url).toHaveAttribute("aria-invalid", "true");
+    await expect(url).toHaveAttribute("aria-describedby", /url-hint.*url-error/);
+    await expect(url).toBeFocused();
 
     expect(recorded.check).toHaveLength(0);
     expect(recorded.impulse).toHaveLength(0);
@@ -222,8 +218,8 @@ test.describe("/fuer-fitness/", () => {
     await page.getByLabel(/Ich habe die Datenschutzerklärung gelesen/).check();
     await page.getByRole("button", { name: "Kostenlosen Website-Check anfordern" }).click();
 
-    await expect(page.locator("#url-error")).toContainText("Beispiel: www.ihr-studio.de");
-    await expect(page.locator("#email-error")).toContainText("Beispiel: name@beispiel.de");
+    await expect(page.locator('[id$="-url-error"]')).toContainText("vollständigen Website-Adresse");
+    await expect(page.locator('[id$="-email-error"]')).toContainText("scheint unvollständig");
     expect(recorded.check).toHaveLength(0);
     expect(recorded.impulse).toHaveLength(0);
   });
@@ -264,13 +260,12 @@ test.describe("/fuer-fitness/", () => {
 
   test("FAQ accordion is accessible and toggles", async ({ page }) => {
     await page.goto("/fuer-fitness/");
-    const trigger = page.getByRole("button", { name: "Ruft mich jemand an?" });
-    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    const details = page.locator("details", { hasText: "Was kostet der Website-Check?" });
+    const trigger = details.locator("summary");
+    await expect(details).not.toHaveAttribute("open");
     await trigger.click();
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("region", { name: "Ruft mich jemand an?" })).toContainText(
-      "Ich melde mich nicht unaufgefordert."
-    );
+    await expect(details).toHaveAttribute("open", "");
+    await expect(details.locator("p")).toBeVisible();
   });
 
   test("axe: page has no serious or critical violations", async ({ page }) => {
@@ -282,7 +277,7 @@ test.describe("/fuer-fitness/", () => {
     await page.goto("/fuer-fitness/");
     await installApiMocks(page);
     await page.getByRole("button", { name: "Kostenlosen Website-Check anfordern" }).click();
-    await expect(page.locator("#url-error")).toBeVisible();
+    await expect(page.locator('[id$="-url-error"]')).toBeVisible();
     await expectNoSeriousAxeViolations(page, "fuer-fitness-errors");
   });
 });

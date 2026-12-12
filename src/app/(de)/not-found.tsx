@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-5">
+    <main id="main" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-background px-5">
       <div className="text-center">
         <p className="font-mono text-6xl font-bold text-primary">404</p>
         <h1 className="mt-4 text-2xl font-bold text-foreground">Seite nicht gefunden</h1>
@@ -25,6 +25,6 @@ export default function NotFound() {
           Zurück zur Startseite
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

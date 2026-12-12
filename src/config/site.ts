@@ -131,8 +131,8 @@ export const siteConfig = {
 
   nav: [
     {
-      label: "Leistungen & Preise",
-      href: "/preise/",
+      label: "Leistungen",
+      href: "/#leistungen",
       children: [
         { label: appDevelopment.title, href: appDevelopment.href },
         { label: "Website-Check", href: "/website-check/" },

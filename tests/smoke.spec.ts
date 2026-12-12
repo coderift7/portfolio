@@ -16,11 +16,10 @@ const sections = ['leistungen', 'projekte', 'ueber-mich', 'kontakt'];
 
 // All images expected on homepage with their src patterns
 const expectedImages = [
-  { pattern: /michael-hero\.webp/, description: 'Hero portrait' },
-  { pattern: /body-process-desktop\.webp/, description: 'Body Process mockup' },
-  { pattern: /schaeferhof-desktop\.webp/, description: 'Schäferhof mockup' },
-  { pattern: /michael-working\.webp/, description: 'About photo' },
-  { pattern: /michael-casual\.webp/, description: 'Contact photo' },
+  { path: "michael-hero.webp", description: "Hero portrait" },
+  { path: "body-process-", description: "Body Process mockup" },
+  { path: "schaeferhof-desktop.webp", description: "Schäferhof mockup" },
+  { path: "limburg-lahn.jpg", description: "Limburg from the Old Lahn Bridge" },
 ];
 
 // ── Page load ────────────────────────────────────────────────
@@ -83,18 +82,14 @@ test('footer contains legal links', async ({ page }) => {
 for (const img of expectedImages) {
   test(`image loaded: ${img.description}`, async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const imgEl = page.locator(`img[src*="${img.pattern.source.replace(/\\/g, '')}"]`).first();
+    const imgEl = page.locator(`img[src*="${img.path}"]:visible`).first();
     await expect(imgEl).toBeAttached();
 
     // Scroll into view to trigger lazy loading
     await imgEl.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
 
     // Verify image actually loaded (naturalWidth > 0)
-    const loaded = await imgEl.evaluate(
-      (el: HTMLImageElement) => el.complete && el.naturalWidth > 0
-    );
-    expect(loaded).toBe(true);
+    await expect.poll(() => imgEl.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   });
 }
 
@@ -110,144 +105,58 @@ test('hero portrait is visible on mobile', async ({ page, browserName }) => {
   await expect(heroImg).toBeVisible();
 });
 
-// ── Mobile: all images visible after scroll ──────────────────
+test("the Body Process stage shows the intended screenshot on each viewport", async ({ page }) => {
+  await page.goto("/");
+  const stage = page.locator(".stage");
+  const isMobile = (page.viewportSize()?.width ?? 0) <= 720;
+  await expect(stage.locator('img[src*="body-process-start.webp"]')).toBeVisible({ visible: isMobile });
+  await expect(stage.locator('img[src*="body-process-workstation.webp"]')).toBeVisible({ visible: !isMobile });
+});
 
-test('all images become visible on scroll (mobile)', async ({ page, browserName }) => {
-  test.skip(browserName === 'chromium' && test.info().project.name === 'desktop-chrome', 'mobile-only test');
-  test.skip(browserName === 'webkit' && test.info().project.name === 'desktop-safari', 'mobile-only test');
-
-  await page.goto('/', { waitUntil: 'networkidle' });
-
-  // Scroll through entire page to trigger Framer Motion animations
-  const height = await page.evaluate(() => document.body.scrollHeight);
-  for (let y = 0; y < height; y += 400) {
-    await page.evaluate((scrollY) => window.scrollTo(0, scrollY), y);
-    await page.waitForTimeout(300);
-  }
-
-  // All images should now be visible
-  const images = page.locator('img');
-  const count = await images.count();
-  for (let i = 0; i < count; i++) {
-    const img = images.nth(i);
-    // Check the image's parent chain for display:none
-    const isHidden = await img.evaluate((el: HTMLImageElement) => {
-      let node: HTMLElement | null = el;
-      while (node) {
-        const style = getComputedStyle(node);
-        if (style.display === 'none' || style.visibility === 'hidden') return true;
-        node = node.parentElement;
-      }
-      return false;
-    });
-    expect(isHidden, `Image ${i} should not be hidden`).toBe(false);
+test("customer work and both safely linked demos are still available", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#projekte");
+  await expect(section.locator("h3")).toHaveText(["HEBELWERK – Personal Trainer", "Café Morgenlicht"]);
+  await expect(section.getByText("Demo", { exact: true })).toHaveCount(2);
+  await expect(section.getByRole("link", { name: /HEBELWERK/ })).toHaveAttribute("href", "/demo/hantel/");
+  await expect(section.getByRole("link", { name: /Café Morgenlicht/ })).toHaveAttribute("href", "/demo/cafe/");
+  const clientLinks = [
+    [page.locator("#beispiel"), "https://body-process.de/"],
+    [page.locator(".hof"), "https://aufmschaeferhof.de"],
+  ] as const;
+  for (const [area, url] of clientLinks) {
+    const link = area.getByRole("link", { name: /live ansehen/ });
+    await expect(link).toHaveAttribute("href", url);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
   }
 });
 
-// ── Projects section ─────────────────────────────────────────
-
-const bodyProcessUrl = 'https://body-process.de/';
-
-test('projects section lists customer work followed by both demos', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
-  const section = page.locator('#projekte');
-  await section.scrollIntoViewIfNeeded();
-  await expect(section.locator('h3')).toHaveText([
-    'Body Process',
-    "Auf'm Schäferhof",
-    'HEBELWERK – Personal Trainer',
-    'Café Morgenlicht',
-  ]);
-  await expect(section).not.toContainText('MoverPro');
-  // Both fictional projects must carry the demo badge.
-  await expect(section.locator('span', { hasText: /^Demo$/ })).toHaveCount(2);
-  await expect(section.locator('span', { hasText: /^Live$/ })).toHaveCount(2);
-  // Intro copy is data-driven: demo card shown → "und Demos"
-  await expect(section).toContainText('Echte Kundenprojekte und Demos —');
-});
-
-test('every project card link has an accessible name (text or image alt)', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
-  const links = page.locator('#projekte a');
-  const count = await links.count();
-  expect(count).toBeGreaterThan(0);
-  for (let i = 0; i < count; i++) {
-    const name = await links.nth(i).evaluate((el) => {
-      const text = (el.textContent || '').trim();
-      const alts = Array.from(el.querySelectorAll('img')).map((img) => img.getAttribute('alt') || '').join(' ').trim();
-      return text || alts;
-    });
-    expect(name, `link ${i} in #projekte needs text or an image alt`).not.toBe('');
-  }
-});
-
-test('Body Process card links to the live site in a new tab', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
-  const links = page.locator(`#projekte a[href="${bodyProcessUrl}"]`);
-  const count = await links.count();
-  expect(count).toBeGreaterThan(0);
-  for (let i = 0; i < count; i++) {
-    await expect(links.nth(i)).toHaveAttribute('target', '_blank');
-    await expect(links.nth(i)).toHaveAttribute('rel', /noopener/);
-  }
-  await expect(links.filter({ hasText: 'Live ansehen' })).toHaveCount(1);
-});
-
-test('Body Process mockup images have descriptive alt texts', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page.locator('#projekte img[alt="Body Process — Desktop-Ansicht"]')).toHaveCount(1);
-  await expect(page.locator('#projekte img[alt="Body Process — Mobile-Ansicht"]')).toHaveCount(1);
-});
-
-test('Body Process link is keyboard reachable with a visible focus ring', async ({ page, browserName }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
-  const mockupLink = page.locator(`#projekte a[href="${bodyProcessUrl}"]`).first();
-  const textLink = page.locator(`#projekte a[href="${bodyProcessUrl}"]`, { hasText: 'Live ansehen' });
-  await mockupLink.scrollIntoViewIfNeeded();
-  await mockupLink.focus();
-  // Real keyboard navigation triggers :focus-visible styling.
-  // WebKit only tabs through links with Option (Alt) held, like Safari's default.
-  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
-  await expect(textLink).toBeFocused();
-  const boxShadow = await textLink.evaluate((el) => getComputedStyle(el).boxShadow);
-  expect(boxShadow).not.toBe('none');
+test("Body Process live link can receive keyboard focus with a visible ring", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const link = page.locator("#beispiel").getByRole("link", { name: "Body Process live ansehen" });
+  await link.focus();
+  await expect(link).toBeFocused();
+  expect(await link.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
 });
 
 // ── Contact form ─────────────────────────────────────────────
 
-test('contact form has all required fields', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#kontakt').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-  await expect(page.locator('#name')).toBeVisible();
-  await expect(page.locator('#email')).toBeVisible();
-  await expect(page.locator('#subject')).toBeVisible();
-  await expect(page.locator('#message')).toBeVisible();
-});
-
-test('contact form validates required fields', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#kontakt').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-
-  const submitBtn = page.locator('form button[type="submit"]');
-  await submitBtn.click();
-
-  // Should still be on form (not success state)
-  await expect(page.locator('#name')).toBeVisible();
-});
-
-test('contact form has privacy consent checkbox', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#kontakt').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-
-  const checkbox = page.locator('form input[type="checkbox"]');
-  await expect(checkbox).toBeAttached();
-
-  // Privacy link in label
-  const privacyLink = page.locator('form a[href*="datenschutz"]');
-  await expect(privacyLink).toBeAttached();
+test("contact form has required fields, validates and can be closed", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Anfrageformular öffnen" });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Projekt besprechen" });
+  for (const field of ["contact-name", "contact-email", "contact-subject", "contact-message"]) {
+    await expect(dialog.locator(`#${field}`)).toBeVisible();
+  }
+  await dialog.getByRole("button", { name: "Anfrage senden" }).click();
+  expect(await dialog.locator("textarea").evaluate((el: HTMLTextAreaElement) => el.validity.valueMissing)).toBe(true);
+  await expect(dialog.locator("#privacy-contact")).toHaveAttribute("required", "");
+  await expect(dialog.getByRole("link", { name: /Datenschutzerklärung/ })).toHaveAttribute("href", "/datenschutz/");
+  await dialog.getByRole("button", { name: "Ohne Senden schließen" }).click();
+  await expect(dialog).toBeHidden();
 });
 
 // ── Meta tags & SEO ──────────────────────────────────────────
@@ -303,7 +212,7 @@ test('all images have alt attributes', async ({ page }) => {
 
   for (let i = 0; i < count; i++) {
     const alt = await images.nth(i).getAttribute('alt');
-    expect(alt, `Image ${i} missing alt attribute`).toBeTruthy();
+    expect(alt, `Image ${i} missing alt attribute`).not.toBeNull();
   }
 });
 

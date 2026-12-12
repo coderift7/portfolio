@@ -105,4 +105,13 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://hoeger.dev/en/</loc>
+  </url>
+  <url>
+    <loc>https://hoeger.dev/en/fuer-fitness/</loc>
+  </url>
+  <url>
+    <loc>https://hoeger.dev/en/website-check/</loc>
+  </url>
 </urlset>

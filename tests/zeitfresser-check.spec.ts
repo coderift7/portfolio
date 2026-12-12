@@ -65,18 +65,15 @@ test.describe("/zeitfresser-check/", () => {
   });
 });
 
-test("navigation links to /zeitfresser-check/", async ({ page }) => {
-  // Home loads the Cal.com embed, which the network gate blocks; any page
-  // with the shared header proves the nav entry.
+test("footer navigation links to /zeitfresser-check/", async ({ page }) => {
   await page.goto("/fuer-fitness/");
-  await expect(page.locator('header a[href="/zeitfresser-check/"]').first()).toBeAttached();
+  const link = page.locator("footer").getByRole("link", { name: "Zeitfresser-Check" });
+  await expect(link).toHaveAttribute("href", "/zeitfresser-check/");
+  await link.click();
+  await expect(page).toHaveURL("/zeitfresser-check/");
 });
 
 test("home shows the barbell demo as a labelled demo card", async ({ page }) => {
-  // Home loads the Cal.com embed; answer it locally so the gate stays clean.
-  await page.route("https://cal.hoeger.dev/**", (r) =>
-    r.fulfill({ status: 200, contentType: "text/javascript", body: "" })
-  );
   await page.goto("/");
   const card = page.locator("#projekte").getByText("HEBELWERK – Personal Trainer");
   await expect(card).toBeVisible();

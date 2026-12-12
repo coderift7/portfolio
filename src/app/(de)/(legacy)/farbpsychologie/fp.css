@@ -12,7 +12,7 @@
   /* Typo */
   --fp-font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --fp-font-body: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;
-  --fp-font-mono: var(--font-fp-mono), ui-monospace, monospace;
+  --fp-font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   background: var(--fp-bone);
   color: var(--fp-ink);

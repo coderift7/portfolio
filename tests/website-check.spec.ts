@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 test.describe('/website-check', () => {
   test('renders hero and form', async ({ page }) => {
     await page.goto('/website-check');
-    await expect(page.locator('h1')).toContainText('Wie gut ist Ihre Website');
+    await expect(page.locator('h1')).toContainText('Wo hakt Ihre Website?');
     await expect(page.locator('input[name="url"]')).toBeVisible();
     await expect(page.locator('input[name="email"]')).toBeVisible();
     await expect(page.locator('button[type="submit"]')).toBeVisible();
@@ -40,11 +40,11 @@ test.describe('/website-check', () => {
 
   test('shows check categories', async ({ page }) => {
     await page.goto('/website-check');
-    await expect(page.locator('h3:has-text("Performance")').first()).toBeVisible();
-    await expect(page.locator('h3:has-text("SEO")').first()).toBeVisible();
+    await expect(page.locator('h3:has-text("Ladezeit auf dem Handy")').first()).toBeVisible();
+    await expect(page.locator('h3:has-text("Bei Google gefunden werden")').first()).toBeVisible();
     await expect(page.locator('h3:has-text("Sichere Verbindung")').first()).toBeVisible();
     // Legal pages are checked for presence only, and the page says so.
-    const legal = page.locator('div', { has: page.locator('h3', { hasText: "Pflichtangaben auffindbar" }) }).last();
+    const legal = page.locator('article', { has: page.locator('h3', { hasText: "Pflichtangaben auffindbar" }) });
     await expect(legal).toContainText("ohne rechtliche Prüfung der Inhalte");
   });
 
@@ -55,7 +55,7 @@ test.describe('/website-check', () => {
     test(`does not promise unchecked areas on ${path}`, async ({ page }) => {
       await page.goto(path);
       const labels = path === '/'
-        ? page.locator('section', { hasText: 'Wie gut ist Ihre Website wirklich?' }).locator('span')
+        ? page.locator('#website-check li')
         : page.locator('h3');
       const texts = (await labels.allTextContents()).map((t) => t.trim());
       for (const forbidden of ['Recht', 'Sicherheit', 'Barrierefreiheit']) {
@@ -70,9 +70,9 @@ test.describe('/website-check', () => {
 // ── /website-check/danke confirmation page ──────────────────
 
 test.describe('/website-check/danke', () => {
-  test('shows confirmation message', async ({ page }) => {
+  test('a direct visit cannot claim a check was requested', async ({ page }) => {
     await page.goto('/website-check/danke');
-    await expect(page.locator('h1')).toContainText('Report wird erstellt');
+    await expect(page.locator('h1')).toHaveText('Nach dem Website-Check');
     await expect(page.locator('text=Zurück zur Startseite')).toBeVisible();
   });
 
