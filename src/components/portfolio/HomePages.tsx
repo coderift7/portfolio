@@ -225,7 +225,7 @@ function MoreWork({ lang }: { lang: Language }) {
             <h3>{demo.name}</h3>
             <span>Demo</span>
             <figure>
-              <a href={`/demo/${demo.path}/`} target="_blank" rel="noopener noreferrer" aria-label={`${en ? "Open demo" : "Demo öffnen"}: ${demo.name}`}>
+              <a href={`/demo/${demo.path}/${en && demo.path === "hantel" ? "?lang=en" : ""}`} target="_blank" rel="noopener noreferrer" aria-label={`${en ? "Open demo" : "Demo öffnen"}: ${demo.name}`}>
                 <Image src={`/images/${demo.path === "cafe" ? "cafe-morgenlicht" : demo.path}-desktop.webp`} alt={demo.name} width={demo.width} height={demo.height} />
               </a>
             </figure>

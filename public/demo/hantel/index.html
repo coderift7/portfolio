@@ -3,552 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEBELWERK – Personal Training (Konzept-Demo)</title>
-<meta name="description" content="Konzept-Demo von Michael Höger: fiktive Personal-Training-Marke, Scroll-Erlebnis „Scheibe für Scheibe“.">
-<meta name="robots" content="noindex">
-<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<style>
-  :root {
-    --graphit: #141518;
-    --kreide: #ECE9E3;
-    --silber: #A9ADB3;
-    --stahl: #8A8F96;
-    --glut: #E8622C;
-    --display: "Bricolage Grotesque", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--graphit);
-    color: var(--kreide);
-    font-family: var(--display);
-    font-optical-sizing: auto;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--glut); outline-offset: 4px; border-radius: 4px; }
-
-  .top {
-    position: fixed; inset: 0 0 auto 0; z-index: 10;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 20px clamp(16px, 4vw, 48px) 28px;
-    background: linear-gradient(var(--graphit) 55%, rgba(20,21,24,0));
-  }
-  .brand { font-weight: 800; letter-spacing: .14em; font-size: 15px; text-decoration: none; }
-  .brand span { color: var(--glut); }
-  .counter { font-family: var(--mono); font-size: 14px; color: var(--silber); display: flex; align-items: baseline; gap: 8px; }
-  .counter b { color: var(--kreide); font-weight: 500; font-size: 22px; min-width: 3ch; text-align: right; display: inline-block; font-variant-numeric: tabular-nums; }
-
-  /* Scroll story: canvas fills the sticky stage, text sits on top */
-  .story { position: relative; height: 600vh; }
-  .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
-  .stage::before { /* warm studio light behind the bar */
-    content: ""; position: absolute; right: -10vw; top: 10vh; width: 80vw; height: 80vh;
-    background: radial-gradient(ellipse at center, rgba(232,98,44,.07), rgba(169,173,179,.05) 35%, transparent 65%);
-    pointer-events: none;
-  }
-  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1s ease; }
-  #gl.ready { opacity: 1; }
-  .texts {
-    position: absolute; z-index: 2; left: clamp(16px, 4vw, 48px); top: 0; bottom: 0;
-    width: min(46vw, 640px);
-  }
-  .step {
-    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
-    opacity: 0; transform: translateY(24px); filter: blur(8px);
-    transition: opacity .6s ease, transform .6s ease, filter .6s ease;
-    pointer-events: none;
-  }
-  .step.on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
-  .kicker { font-family: var(--mono); font-size: 13px; color: var(--glut); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 20px; }
-  h1, h2 { font-weight: 800; line-height: .92; letter-spacing: -.035em; }
-  h1 { font-size: clamp(56px, 8.4vw, 150px); }
-  h2 { font-size: clamp(44px, 6vw, 104px); }
-  .step p { margin-top: 24px; max-width: 30ch; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--silber); }
-
-  .cta {
-    display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; align-self: flex-start;
-    background: var(--glut); color: var(--graphit); text-decoration: none;
-    font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 999px;
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(232,98,44,.6); }
-  .cta svg { transition: transform .2s ease; }
-  .cta:hover svg { transform: translateX(4px); }
-
-  .progress { position: absolute; z-index: 2; left: clamp(16px, 4vw, 48px); bottom: 32px; display: flex; gap: 8px; }
-  .progress i { width: 28px; height: 3px; background: rgba(236,233,227,.18); border-radius: 2px; transition: background .4s; }
-  .progress i.on { background: var(--glut); }
-  .hint { position: absolute; z-index: 2; right: clamp(16px, 4vw, 48px); bottom: 28px; font-family: var(--mono); font-size: 12px; color: var(--stahl); }
-
-
-
-  /* Trainer badge (hero + CTA) */
-  .badge { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-  .badge img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.08); box-shadow: 0 0 0 2px var(--graphit), 0 0 0 3px rgba(232,98,44,.8); }
-  .badge span { font-size: 15px; line-height: 1.35; color: var(--silber); }
-  .badge b { display: block; color: var(--kreide); font-weight: 600; font-size: 17px; }
-  .cta-row { display: flex; align-items: center; gap: 18px; margin-top: 36px; flex-wrap: wrap; }
-  .cta-row .cta { margin-top: 0; }
-  .cta-row .badge { margin: 0; gap: 10px; }
-  .cta-row .badge img { width: 44px; height: 44px; }
-  .cta-row .badge span { font-size: 14px; }
-
-  /* Trainer */
-  .trainer { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: center; max-width: 1200px; margin: 0 auto; padding: 16vh clamp(16px, 4vw, 48px) 0; }
-  .portrait { position: relative; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: linear-gradient(160deg, #26282d, #141518); }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08) brightness(.95); display: block; }
-  .portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(232,98,44,.28), transparent 45%); mix-blend-mode: soft-light; pointer-events: none; }
-  .portrait .ph { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: clamp(64px, 10vw, 140px); color: rgba(236,233,227,.08); letter-spacing: -.04em; }
-  .portrait figcaption { position: absolute; left: 16px; bottom: 14px; font-family: var(--mono); font-size: 11px; color: rgba(236,233,227,.7); }
-  .trainer h2 { font-size: clamp(40px, 5vw, 80px); }
-  .trainer p.bio { margin-top: 24px; max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--silber); }
-  .facts { display: flex; gap: clamp(20px, 3vw, 48px); margin-top: 40px; flex-wrap: wrap; }
-  .facts div { font-family: var(--mono); font-size: 12px; color: var(--stahl); text-transform: uppercase; letter-spacing: .06em; }
-  .facts b { display: block; font-family: var(--display); font-size: clamp(32px, 3.4vw, 48px); font-weight: 800; color: var(--kreide); letter-spacing: -.02em; text-transform: none; margin-bottom: 4px; }
-  @media (max-width: 800px) { .trainer { grid-template-columns: 1fr; } .portrait { max-width: 420px; } }
-
-  .after { padding: 18vh clamp(16px, 4vw, 48px); max-width: 1200px; margin: 0 auto; }
-  .after h2 { font-size: clamp(40px, 5vw, 80px); max-width: 16ch; }
-  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); margin-top: 72px; }
-  .quotes blockquote { border-top: 1px solid rgba(236,233,227,.15); padding-top: 24px; font-size: 20px; line-height: 1.45; }
-  .quotes cite { display: block; margin-top: 16px; font-family: var(--mono); font-size: 13px; font-style: normal; color: var(--stahl); }
-  footer {
-    padding: 32px clamp(16px, 4vw, 48px); border-top: 1px solid rgba(236,233,227,.1);
-    font-family: var(--mono); font-size: 12px; color: var(--stahl); line-height: 1.7;
-  }
-
-  @media (max-width: 800px) {
-    .texts { width: auto; right: clamp(16px, 4vw, 48px); top: 44%; }
-    h1 { font-size: clamp(44px, 12vw, 64px); }
-    h2 { font-size: clamp(38px, 10.5vw, 56px); }
-    .step p { margin-top: 16px; }
-    .badge { margin-bottom: 18px; }
-    .badge img { width: 48px; height: 48px; }
-    .cta-row { margin-top: 24px; }
-    .cta-row .badge, .progress { display: none; }
-    .step { justify-content: flex-start; padding-top: 8px; }
-    .quotes { grid-template-columns: 1fr; }
-    .hint { display: none; }
-  }
-
-  /* No motion: loaded bar as still image, texts stacked below */
-  @media (prefers-reduced-motion: reduce) {
-    .story { height: auto; }
-    .stage { position: relative; height: auto; }
-    #gl { position: relative; height: 60vh; }
-    .texts { position: relative; width: auto; left: 0; padding: 0 clamp(16px, 4vw, 48px); top: 0; }
-    .step { position: relative; opacity: 1; transform: none; filter: none; margin-bottom: 64px; transition: none; pointer-events: auto; }
-    .progress, .hint { display: none; }
-  }
+<meta name="theme-color" content="#101214">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Mit Jonas Brandt vom ersten Gespräch zum persönlichen Krafttraining. Eine interaktive Konzeptseite von Michael Höger.">
+<title>HEBELWERK — Personal Training mit Jonas Brandt · Konzept</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff703b' d='M6 4h7v9h6V4h7v24h-7v-9h-6v9H6z'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Anton;src:url(anton.woff2);font-display:swap}
+@font-face{font-family:Bric;src:url(bricolage-latin.woff2);font-weight:400 800;font-display:swap}
+@font-face{font-family:Jet;src:url(jetbrains-mono-latin.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{--accent:#ff703b;--paper:#f5f3ed;--ink:#101214;--pad:5.4vw;--bar:clamp(68px,10svh,93px);color-scheme:dark;scroll-padding-top:var(--bar)}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{background:var(--ink);color:var(--paper);font:500 16px/1.45 Bric,Arial,sans-serif}
+a,button{font:inherit;text-decoration:none;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:absolute;top:-150px;left:1em;padding:12px;background:black;z-index:8}
+.skip:focus{top:12px}
+header,.brand,nav,.topRight,.language,.eyebrow,.cta,.steps,footer,dl,#rotate{display:flex;align-items:center}
+header{height:var(--bar);position:fixed;inset:0 0 auto;z-index:5;justify-content:space-between;padding:0 var(--pad);background:linear-gradient(#0b0c0eed,#0b0c0e80,transparent)}
+.brand{font:400 clamp(22px,1.9vw,34px)/1 Anton,Impact,sans-serif;letter-spacing:.015em;gap:.45em}
+.brand svg{height:1.04em;color:var(--accent);transform:skew(-9deg)}
+nav,.topRight{gap:3vw;font-weight:600}
+nav a,.language button,.trial{display:grid;place-items:center;min-height:44px}
+.language button{font:14px Jet,monospace;width:38px;color:#b9bec5}
+.language button[aria-pressed=true],nav a:hover,footer a:hover,.eyebrow i,em,small{color:var(--accent)}
+.trial{border:1px solid #ffffff85;padding:0 1.4em;border-radius:4px}
+.trial:hover,.goals button:hover{border-color:var(--accent)}
+#story{height:440svh;min-height:2750px;position:relative}
+.stage{height:100svh;min-height:600px;position:sticky;top:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 55%,#343b43 0%,#191e22 32%,#101214 68%,#0d0e10)}
+.art{position:absolute;right:0;top:0;width:66%;height:100%;z-index:-1;touch-action:pan-y;cursor:grab}
+.art:active{cursor:grabbing}
+canvas,.poster,.glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.poster{object-fit:contain}
+.glow{background:radial-gradient(ellipse 52% 38% at 73% 58%,#fb6a2b47,transparent 90%)}
+.stage:after{content:'';position:absolute;inset:0;z-index:-2;opacity:.35;background:linear-gradient(112deg,transparent 42%,#c9dded14 56%,transparent 66%),linear-gradient(112deg,transparent 54%,#d1e6ff10 65%,transparent 70%)}
+.copy{position:absolute;left:var(--pad);top:49%;transform:translateY(-50%);pointer-events:none;width:39%}
+.copy button{pointer-events:auto}
+.eyebrow,#rotate,.meter,figcaption,.steps small,dialog small{font:500 clamp(12px,.9vw,16px)/1.4 Jet,monospace;text-transform:uppercase;letter-spacing:.07em}
+.eyebrow{gap:12px}
+.eyebrow i{width:26px;height:3px;background:currentColor}
+h1,h2,dt,.meter span{font:400 min(7.7vw,12svh)/1.01 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.012em}
+h1,h2{margin:.23em 0}
+em{font-style:normal}
+p{font-size:clamp(17px,1.36vw,24px);max-width:37ch;color:#d0d3d5;line-height:1.46}
+.cta{font-weight:700;gap:2.2em;justify-content:space-between;margin-top:clamp(17px,3.2svh,42px);padding:0 1.35em;min-height:clamp(50px,6.8svh,68px);font-size:clamp(16px,1.15vw,22px);background:var(--accent);border-radius:4px;color:#101214}
+.cta b{font:24px/1 Arial}
+.cta:hover{background:#ff9367}
+.meter{position:absolute;right:var(--pad);top:16%;font-size:14px;letter-spacing:.02em;pointer-events:none}
+.meter span{font-size:clamp(35px,4vw,70px)}
+#rotate{position:absolute;right:var(--pad);bottom:16%;gap:12px;font-size:12px;letter-spacing:.04em}
+#rotate button{border:1px solid #ffffff6b;border-radius:50%;font:24px/1 Arial;width:44px;height:44px}
+#rotate button:hover{color:var(--accent);border-color:currentColor}
+.rail{position:absolute;inset:auto var(--pad) 2.6svh}
+.ticks{height:10px;background:repeating-linear-gradient(90deg,#ffffff57 0 1px,transparent 1px .8%);mask-image:linear-gradient(to bottom,#000,transparent)}
+.steps{border-top:1px solid #ffffff45;position:relative}
+.steps button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:20%;font-size:clamp(15px,1.15vw,22px);min-height:52px;color:#bdc3ca}
+.steps button:before{content:'';position:absolute;top:-2px;height:3px;left:0;right:0}
+.steps button[aria-pressed=true]:before,.steps button:hover:before{background:var(--accent)}
+.steps button[aria-pressed=true]{color:white;font-weight:700}
+.steps button:not([aria-pressed=true]) small{color:#a7aeb7}
+#coach{display:grid;grid-template-columns:45% 1fr;gap:8vw;align-items:center;padding:9vw var(--pad);background:#1b1e20}
+figure{position:relative}
+figure img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:4/4.7;filter:saturate(.6)}
+figcaption{position:absolute;bottom:0;left:0;background:#101214;padding:10px 16px}
+dl{border-block:1px solid #ffffff40;justify-content:space-between;margin-block:30px;padding:24px 0;gap:8px}
+dt{font-size:clamp(28px,3.5vw,60px)}
+dd{margin-top:8px;color:#d7d9de}
+footer{padding:42px var(--pad);flex-wrap:wrap;gap:22px;font-size:15px}
+footer span{margin-right:auto;color:#c3c6c9}
+footer a{text-decoration:underline;text-underline-offset:5px}
+dialog{background:#191c1f;color:var(--paper);border:1px solid #535455;max-width:min(550px,94%);padding:clamp(22px,4vw,45px);border-radius:8px}
+dialog::backdrop{background:#050607d9}
+dialog form{text-align:right;margin-bottom:1em}
+.close{min-height:44px}
+dialog h2{font-size:clamp(46px,6vw,78px)}
+.goals{display:flex;gap:9px;flex-wrap:wrap}
+.goals button{min-height:46px;padding:9px 13px;border:1px solid #898b90;border-radius:4px}
+.goals [aria-pressed=true]{color:var(--ink);background:var(--accent);border-color:var(--accent)}
+dialog p{margin-block:18px;min-height:5em}
+dialog small{font-size:12px}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:850px) and (orientation:portrait), (max-width:680px){
+ :root{--bar:64px;--pad:5vw}
+ .topRight{gap:8px}
+ nav,.trial{display:none}
+ .brand{font-size:23px}
+ .stage{min-height:700px}
+ #story{min-height:3100px}
+ .art{width:100%;height:44%;top:44%}
+ .copy{width:90%;top:calc(var(--bar) + 1.5svh);transform:none}
+ .eyebrow{font-size:11px;gap:8px}
+ .eyebrow i{width:18px}
+ h1{font-size:clamp(41px,min(12.1vw,6.3svh),72px);line-height:1.03;margin:.24em 0;letter-spacing:-.004em}
+ .copy p{font-size:clamp(15px,1.95svh,20px);line-height:1.35;max-width:40ch}
+ .cta{font-size:15px;min-height:44px;margin-top:14px;gap:20px}
+ .art{top:47%;height:40%}
+ .meter{top:49%;font-size:11px}
+ .meter span{font-size:30px}
+ .rail{bottom:1.5svh}
+ .steps button{font-size:clamp(11px,2.95vw,16px);flex-direction:column;gap:2px;min-height:52px}
+ .steps small{font-size:11px}
+ #rotate{bottom:11%;gap:8px}
+ #rotate span{display:none}
+ .ticks{height:6px}
+ #coach{grid-template-columns:1fr;padding-block:60px;gap:36px}
+ h2{font-size:14vw}
+ dd{font-size:14px}
+ footer{gap:18px;align-items:start;flex-direction:column}
+}
+@media(max-height:700px) and (min-width:681px) and (orientation:landscape){
+ .stage{min-height:535px}
+ .copy p{font-size:15px}
+ h1{font-size:min(7vw,10svh)}
+ .rail{bottom:6px}
+}
+@media(max-width:360px){h1{font-size:38px}.steps button{font-size:10px}.art{top:49%}}
+@media(prefers-reduced-motion:reduce),(max-height:610px),(max-width:680px) and (max-height:700px){
+ #story{height:auto;min-height:0}
+ .stage{position:relative}
+}
+.cover{position:absolute;inset:0;z-index:-1;background:#0d0e10;pointer-events:none}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:67% 30%}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,12,.77),transparent 58%),linear-gradient(0deg,#090b0e 0%,transparent 24%)}
+.art{opacity:0}
+.stage.intro .art{cursor:auto;pointer-events:none}
+.stage.intro .copy{width:42%}
+.stage.intro .copy p{max-width:34ch}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .cover img{height:60%;object-position:75% 22%}
+ .cover:after{background:linear-gradient(to top,#0d0e10 41%,transparent 67%),linear-gradient(to bottom,#090b0ea6,transparent 23%)}
+ .stage.intro .copy{top:auto;bottom:13%;width:90%}
+ .stage.intro h1{font-size:min(13.6vw,7.2svh)}
+}
+.stage:not(.intro) .copy{width:33%}
+.stage:not(.intro) h1{font-size:min(6.45vw,11.3svh);line-height:1.08}
+.stage.intro h1{line-height:1.075}
+.stage:not(.intro) .art{mask-image:linear-gradient(to right,transparent 1%,black 13%)}
+.trial,.language{background:#0b0c0e8a;border-radius:4px}
+#rotate{background:#10121480;border-radius:32px}
+@media(min-width:851px) and (max-height:740px){
+ .stage.intro h1{font-size:min(7vw,10.6svh)}
+ .stage.intro .copy{top:48%}
+}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .stage:not(.intro) .copy{width:90%}
+ .stage:not(.intro) h1{font-size:min(11.9vw,6.1svh)}
+ .stage:not(.intro) .art{mask-image:linear-gradient(transparent,black 10%,black 92%,transparent)}
+ .stage.intro h1{font-size:min(13.2vw,6.8svh)}
+ .stage.intro .copy p{font-size:clamp(15px,1.95svh,19px)}
+ .steps button{font-size:clamp(11px,3vw,17px)}
+}
+@media(max-height:610px) and (orientation:landscape) and (min-width:681px){
+ .stage{min-height:510px}
+ h1,.stage.intro h1,.stage:not(.intro) h1{font-size:clamp(38px,6.1vw,54px)}
+}
+.demo{font:500 11px Jet,monospace;letter-spacing:.055em;text-transform:uppercase;background:#0a0c0dc9;color:#eee;border:1px solid #ffffff5e;padding:.25em .48em;border-radius:3px}
+@media(min-width:681px) and (max-width:945px){.demo{display:none}}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ .demo{display:inline-block;font-size:10px}
+ .stage:not(.intro) .copy{width:90%}
+}
+@media(max-width:360px){.brand{font-size:20px;gap:7px}.demo{font-size:9px}}
+@media(max-height:700px) and (max-width:680px){.stage:not(.intro) .copy p{font-size:14px}.stage:not(.intro) h1{font-size:min(10vw,38px)}}
+@media(max-height:610px) and (orientation:landscape) and (min-width:681px){
+ .stage:not(.intro) h1{font-size:min(5.8vw,48px)}
+}
 </style>
-<script type="importmap">
-  { "imports": {
-      "three": "./vendor/three.module.min.js",
-      "three/addons/": "./vendor/"
-  } }
-</script>
-</head>
+<noscript><style>#next,.steps,.trial,.language,[data-open],.rail{display:none}#story{height:auto;min-height:0}</style></noscript></head>
 <body>
-<header class="top">
-  <a class="brand" href="#start" aria-label="HEBELWERK, zum Anfang">HEBEL<span>WERK</span></a>
-  <div class="counter" aria-hidden="true"><b id="kg">20</b>kg</div>
+<a class="skip" href="#coach">Zum Trainer</a>
+<header>
+ <a class="brand" href="#start">
+ <svg viewBox="0 0 52 38" aria-hidden="true"><path fill="currentColor" d="M1 8h6v22H1zM10 1h9v14h14V1h9v36h-9V23H19v14h-9zM45 8h6v22h-6z"/></svg>HEBELWERK <span class="demo">Demo</span></a>
+ <nav aria-label="Hauptmenü"><a href="#start" data-de="Training" data-en="Training">Training</a><a href="#coach" data-de="Dein Coach" data-en="Your coach">Dein Coach</a></nav>
+ <div class="topRight"><div class="language" role="group" aria-label="Sprache"><button lang="de" aria-pressed="true">DE</button><button lang="en" aria-pressed="false">EN</button></div><button class="trial" data-open data-de="Probetraining" data-en="Trial session">Probetraining</button></div>
 </header>
-
 <main id="start">
-  <section class="story" id="story" aria-label="Scheibe für Scheibe: so läuft das Training ab">
-    <div class="stage" id="stage">
-      <canvas id="gl" aria-hidden="true"></canvas>
-      <div class="texts">
-        <div class="step on">
-          <div class="badge">
-            <img src="trainer.jpg" alt="" width="64" height="64">
-            <span><b>Jonas Brandt</b>Dein Personal Trainer</span>
-          </div>
-          <h1>Stark wird man nicht an einem Tag.</h1>
-          <p>Sondern Scheibe für Scheibe.</p>
-        </div>
-        <div class="step">
-          <p class="kicker">01 · Kennenlernen</p>
-          <h2>Wo stehst du?</h2>
-          <p>Im Erstgespräch klären wir, wo du startest und wo du hinwillst. Ehrlich, ohne Verkaufsdruck.</p>
-        </div>
-        <div class="step">
-          <p class="kicker">02 · Plan</p>
-          <h2>Ein Plan, der zu dir passt.</h2>
-          <p>Kein Programm von der Stange. Dein Training richtet sich nach deinem Alltag, nicht umgekehrt.</p>
-        </div>
-        <div class="step">
-          <p class="kicker">03 · Training &amp; Ernährung</p>
-          <h2>Was zusammen&shy;gehört.</h2>
-          <p>Training und Ernährung greifen ineinander. Deshalb bleiben die Ergebnisse auch.</p>
-        </div>
-        <div class="step">
-          <p class="kicker">04 · Ergebnis</p>
-          <h2>Messbar. Sichtbar. Deins.</h2>
-          <p>Aus 20 Kilo wurden 100. Nicht über Nacht, sondern Woche für Woche.</p>
-          <div class="cta-row">
-            <a class="cta" href="https://hoeger.dev/fuer-fitness/">
-              Probetraining anfragen
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <div class="badge">
-              <img src="trainer.jpg" alt="" width="44" height="44">
-              <span>Jonas antwortet<br>meist am selben Tag</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hint" aria-hidden="true">scrollen ↓</div>
-    </div>
-  </section>
-
-  <section class="trainer" aria-labelledby="trainer-h">
-    <figure class="portrait">
-      <div class="ph" aria-hidden="true">JB</div>
-      <img src="trainer.jpg" alt="Jonas Brandt, fiktiver Personal Trainer, im Studio" width="800" height="1000" loading="lazy" onerror="this.remove()">
-      <figcaption>Fiktive Person · Konzept-Demo</figcaption>
-    </figure>
-    <div>
-      <p class="kicker">Dein Trainer</p>
-      <h2 id="trainer-h">Jonas Brandt zählt mit. Jede Scheibe.</h2>
-      <p class="bio">Ich trainiere Menschen, die wenig Zeit haben und trotzdem stärker werden wollen. Ohne Drill, ohne Trends, mit einem Plan, der hält.</p>
-      <div class="facts">
-        <div><b>12</b>Jahre Erfahrung</div>
-        <div><b>1:1</b>Betreuung</div>
-        <div><b>45</b>Minuten pro Einheit</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="after" aria-labelledby="stimmen">
-    <p class="kicker">Stimmen (fiktiv)</p>
-    <h2 id="stimmen">Fortschritt, den man spürt.</h2>
-    <div class="quotes">
-      <blockquote>„Zum ersten Mal ein Plan, den ich wirklich durchhalte.“<cite>— Beispielkundin, 34</cite></blockquote>
-      <blockquote>„Nach zwölf Wochen: zehn Kilo leichter, zwanzig Kilo mehr auf der Stange.“<cite>— Beispielkunde, 41</cite></blockquote>
-      <blockquote>„Ehrlich, fordernd und trotzdem entspannt.“<cite>— Beispielkundin, 29</cite></blockquote>
-    </div>
-    <a class="cta" href="https://hoeger.dev/fuer-fitness/">
-      Probetraining anfragen
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-  </section>
+<section id="story" aria-label="Dein Weg zum Training">
+<div class="stage intro">
+ <div class="cover"><img src="chalk.webp" alt="" fetchpriority="high"></div><div class="art"><div class="glow"></div><img class="poster" alt="" src="poster.webp" fetchpriority="low"><canvas aria-hidden="true"></canvas></div>
+ <div class="copy" aria-live="polite" aria-atomic="true">
+  <div class="eyebrow"><i></i><span id="label">Personal Training · Jonas Brandt</span></div>
+  <h1 id="headline">Stärker.<br>Scheibe für<br><em>Scheibe.</em></h1>
+  <p id="desc">Dein Einstieg ins Krafttraining. Mit Jonas an deiner Seite und einem Plan, der in deinen Alltag passt.</p>
+  <noscript><a class="cta" href="#coach">Jonas kennenlernen ↓</a></noscript><button id="next" class="cta"><span>Training entdecken</span><b aria-hidden="true">↓</b></button>
+ </div>
+ <div hidden class="meter" aria-hidden="true"><span id="kg">20</span> KG</div>
+ <div hidden id="rotate"><button data-turn="-1" aria-label="Nach links drehen">↶</button><span data-de="Ansicht drehen" data-en="Rotate view">Ansicht drehen</span><button data-turn="1" aria-label="Nach rechts drehen">↷</button></div>
+ <div class="rail"><div class="ticks"></div><div class="steps" role="group" aria-label="Trainingsschritte">
+  <button aria-pressed="true"><small>01</small><span data-de="Einstieg" data-en="Start">Einstieg</span></button>
+  <button aria-pressed="false"><small>02</small><span data-de="Gespräch" data-en="Meet">Gespräch</span></button>
+  <button aria-pressed="false"><small>03</small><span data-de="Plan" data-en="Plan">Plan</span></button>
+  <button aria-pressed="false"><small>04</small><span data-de="Training" data-en="Training">Training</span></button>
+  <button aria-pressed="false"><small>05</small><span data-de="Fortschritt" data-en="Progress">Fortschritt</span></button>
+ </div></div>
+</div>
+</section>
+<section id="coach" tabindex="-1">
+ <figure><img src="trainer.jpg" alt="Jonas Brandt im Studio" width="1122" height="1402" loading="lazy"><figcaption data-de="Jonas Brandt · Fiktiver Trainer" data-en="Jonas Brandt · Fictional trainer">Jonas Brandt · Fiktiver Trainer</figcaption></figure>
+ <div><div class="eyebrow"><i></i><span data-de="Dein Coach" data-en="Your coach">Dein Coach</span></div>
+ <h2>Jonas<br>Brandt<em>.</em></h2>
+ <p data-de="Ich helfe dir, Krafttraining in deine Woche einzubauen. Wir üben die Bewegungen zusammen. Wenn es im Alltag eng wird, passen wir deinen Plan an." data-en="I help you fit strength training into your week. We practise each movement together. When life gets busy, we adjust your plan.">Ich helfe dir, Krafttraining in deine Woche einzubauen. Wir üben die Bewegungen zusammen. Wenn es im Alltag eng wird, passen wir deinen Plan an.</p>
+ <dl><div><dt>1:1</dt><dd data-de="Betreuung" data-en="Coaching">Betreuung</dd></div><div><dt>45 <em>min</em></dt><dd data-de="Pro Einheit" data-en="Per session">Pro Einheit</dd></div><div><dt>12</dt><dd data-de="Jahre Erfahrung" data-en="Years coaching">Jahre Erfahrung</dd></div></dl>
+ <button class="cta" data-open><span data-de="Probetraining planen" data-en="Plan a trial session">Probetraining planen</span><b aria-hidden="true">↗</b></button></div>
+</section>
 </main>
-
-<footer>
-  Konzept-Demo von Michael Höger · HEBELWERK ist eine fiktive Marke, alle Personen, Stimmen und Angebote sind erfunden.<br>
-  Sie möchten so eine Website? <a href="https://hoeger.dev/">hoeger.dev</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a>
-</footer>
-
-<!-- Step logic works without WebGL; the 3D scene is an enhancement. -->
-<script>
-(() => {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const steps = [...document.querySelectorAll(".step")];
-  const bars = [...document.querySelectorAll(".progress i")];
-  const kg = document.getElementById("kg");
-  const story = document.getElementById("story");
-  let current = -1, shown = 20, raf = 0;
-
-  function countTo(target) {
-    cancelAnimationFrame(raf);
-    const from = shown, t0 = performance.now(), dur = 700;
-    const tick = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
-      shown = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
-      kg.textContent = shown;
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-  }
-
-  function setStep(n) {
-    if (n === current) return;
-    current = n;
-    steps.forEach((s, i) => s.classList.toggle("on", i === n));
-    bars.forEach((b, i) => b.classList.toggle("on", i < n));
-    countTo(20 + n * 20);
-    window.dispatchEvent(new CustomEvent("hantel:step", { detail: n }));
-  }
-
-  window.hantel = { reduce, progress: 0, get step() { return current; } };
-
-  if (reduce) { kg.textContent = 100; current = 4; return; }
-
-  function onScroll() {
-    const r = story.getBoundingClientRect();
-    const total = story.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / total));
-    window.hantel.progress = p;
-    setStep(Math.min(4, Math.floor(p * 5.2)));
-  }
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
+<footer><span data-de="Konzept von Michael Höger · Fiktive Marke und Person" data-en="Concept by Michael Höger · Fictional brand and trainer">Konzept von Michael Höger · Fiktive Marke und Person</span><a id="work" href="https://hoeger.dev/fuer-fitness/" data-de="So eine Website anfragen ↗" data-en="Request a site like this ↗">So eine Website anfragen ↗</a><a id="legal" href="https://hoeger.dev/impressum/" data-de="Impressum" data-en="Legal notice">Impressum</a><a href="https://hoeger.dev/datenschutz/" data-de="Datenschutz" data-en="Privacy (German)">Datenschutz</a></footer>
+<dialog aria-labelledby="dialogTitle">
+ <form method="dialog"><button class="close" value="close" data-de="Schließen ×" data-en="Close ×">Schließen ×</button></form>
+ <div class="eyebrow"><i></i><span data-de="Probetraining · Demo" data-en="Trial session · Demo">Probetraining · Demo</span></div>
+ <h2 id="dialogTitle" data-de="Dein Ziel?" data-en="Your goal?">Dein Ziel?</h2>
+ <div class="goals"><button data-de="Anfangen" data-en="Get started">Anfangen</button><button data-de="Wiedereinstieg" data-en="Start again">Wiedereinstieg</button><button data-de="Stärker werden" data-en="Get stronger">Stärker werden</button></div>
+ <p id="plan" aria-live="polite"></p>
+ <small data-de="Nur zur Vorschau. Es wird kein Termin gebucht und nichts verschickt." data-en="Preview only. No booking is made and nothing is sent.">Nur zur Vorschau. Es wird kein Termin gebucht und nichts verschickt.</small>
+</dialog>
+<script>(()=>{
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const stage=q('.stage'),story=q('#story'),art=q('.art'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),short=matchMedia('(max-height:610px), (max-width:680px) and (max-height:700px)');
+const simple=()=>reduce.matches||short.matches;
+const steps=all('.steps button'),goals=all('.goals button');
+const lang=new URL(location.href).searchParams.get('lang');
+let en=lang==='en',active=-1,goal=0,progress=0,ready=false,turn=0;
+const copy=[
+[
+ ['Personal Training · Jonas Brandt','Stärker.|Scheibe für|Scheibe.','Dein Einstieg ins Krafttraining. Mit Jonas an deiner Seite und einem Plan, der in deinen Alltag passt.','Training entdecken'],
+ ['02 / Kennenlernen','Wo stehst|du heute?','Beim ersten Gespräch geht es um dich. Was fällt dir schwer? Was möchtest du im Alltag leichter schaffen?','Zum Trainingsplan'],
+ ['03 / Dein Plan','Deine Woche.|Dein Plan.','Zwei freie Abende? Nur die Mittagspause? Wir legen fest, wann du trainierst und welche Übungen dich weiterbringen.','Zur ersten Einheit'],
+ ['04 / Gemeinsam trainieren','Sauber|heben.','Ich zeige dir den Griff und achte auf deine Bewegung. Erst wenn die Technik sitzt, kommt Gewicht dazu.','Fortschritt ansehen'],
+ ['05 / Fortschritt','Dein Tempo.|Deine Kraft.','Eine Wiederholung mehr oder ein sicherer Griff. Wir halten fest, was besser wird. Die Kilos hier sind nur ein Beispiel.','Jonas kennenlernen']
+],[
+ ['Personal training · Jonas Brandt','Stronger.|Plate by|plate.','Start strength training with Jonas by your side and a plan that fits your life.','Explore training'],
+ ['02 / Getting to know you','Where are|you now?','We start with a conversation. What feels difficult today? What would you like to find easier in daily life?','See the plan'],
+ ['03 / Your plan','Your week.|Your plan.','Two free evenings? Just a lunch break? We choose a time that works and exercises that bring you closer to your goal.','First session'],
+ ['04 / Training together','Every rep|counts.','I show you how to grip the bar and watch how you move. We add weight once the movement feels right.','See progress'],
+ ['05 / Progress','Your pace.|Your strength.','One more rep or a steadier grip. We track what gets easier. The weights shown here are just an example.','Meet Jonas']
+]];
+const plans=[['Wir beginnen mit einer Kniebeuge ohne Gewicht. Du lernst die Bewegung kennen und wir planen deine erste Woche.','Wir probieren vertraute Übungen mit wenig Gewicht aus und finden einen guten Rhythmus für deinen Neustart.','Du zeigst mir eine Übung, bei der du feststeckst. Wir überprüfen die Technik und legen den nächsten Schritt fest.'],['We start with a bodyweight squat. You learn the movement and we plan your first week.','We revisit familiar exercises with light weights and find a rhythm that suits you.','Show me an exercise where you feel stuck. We review your technique and plan your next step.']];
+function select(i){
+ goal=i;
+ goals.forEach((g,k)=>g.setAttribute('aria-pressed',String(i===k)));
+ q('#plan').textContent=plans[+en][i];
+}
+function show(index){
+ active=index;
+ stage.classList.toggle('intro',!index);
+ const [label,title,body,action]=copy[+en][index];
+ q('#label').textContent=label;
+ const lines=title.split('|'),last=lines.pop();
+ q('h1').innerHTML=lines.join('<br>')+'<br><em>'+last+'</em>';
+ q('#desc').textContent=body;
+ q('#next span').textContent=action;
+ steps.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+ q('#rotate').hidden=!index||!ready;
+ q('.meter').hidden=!index||!ready;
+}
+function language(english){
+ en=english;
+ document.documentElement.lang=en?'en':'de';
+ document.title=en?'HEBELWERK — Personal training with Jonas Brandt · Concept':'HEBELWERK — Personal Training mit Jonas Brandt · Konzept';
+ all('[data-en]').forEach(n=>n.textContent=n.dataset[en?'en':'de']);
+ all('.language button').forEach(n=>n.setAttribute('aria-pressed',String(n.lang===document.documentElement.lang)));
+ q('.skip').textContent=en?'Skip to coach':'Zum Trainer';
+ q('#coach img').alt=en?'Jonas Brandt in the gym':'Jonas Brandt im Studio';
+ q('#legal').href=en?'https://hoeger.dev/en/impressum/':'https://hoeger.dev/impressum/';
+ q('#work').href='https://hoeger.dev/'+(en?'en/':'')+'fuer-fitness/';
+ for(const [sel,de,eng] of [['nav','Hauptmenü','Main menu'],['.language','Sprache','Language'],['#story','Dein Weg zum Training','Your training journey'],['.steps','Trainingsschritte','Training steps'],['[data-turn="-1"]','Nach links drehen','Rotate left'],['[data-turn="1"]','Nach rechts drehen','Rotate right']])q(sel).setAttribute('aria-label',en?eng:de);
+ show(Math.max(active,0));select(goal);
+}
+const clamp=v=>Math.min(1,Math.max(0,v));
+let requested=false;
+function prepare(){
+ if(requested)return;
+ requested=true;
+ const script=document.createElement('script');
+ script.src='scene.js';
+ document.head.appendChild(script);
+}
+function paint(value){
+ progress=Math.max(0,Math.min(4,value));
+ if(progress>0)prepare();
+ const index=Math.round(progress);
+ if(index!==active){
+  show(index);
+  if(!simple())q('.copy').animate([{opacity:.42,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:280,easing:'ease-out'});
+ }
+ const reveal=clamp((progress-.18)/.56);
+ q('.cover').style.opacity=1-reveal;
+ art.style.opacity=reveal;
+ q('#kg').textContent=String(20+20*Math.floor(progress+.08));
+ if(ready&&reveal>0)window.drawBar(progress,turn);
+}
+let tick=0;
+function watch(){
+ if(tick)return;
+ tick=requestAnimationFrame(()=>{
+ tick=0;
+ if(simple()){paint(active);return}
+ const p=-story.getBoundingClientRect().top/(story.offsetHeight-stage.offsetHeight);
+ paint(4*clamp(p));
+ });
+}
+function go(i){
+ if(i)prepare();
+ turn=0;
+ if(simple()){paint(i);if(story.getBoundingClientRect().top < -stage.offsetHeight*.5)window.scrollTo(0,0);return}
+ const y=story.offsetTop+(story.offsetHeight-stage.offsetHeight)*i/4;
+ window.scrollTo({top:y,behavior:'smooth'});
+}
+q('#next').onclick=()=>{
+ if(active<4){go(active+1);return}
+ q('#coach').focus({preventScroll:true});q('#coach').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+};
+steps.forEach((btn,i)=>btn.onclick=()=>go(i));
+all('.language button').forEach(b=>b.onclick=()=>{
+ language(b.lang==='en');
+ const u=new URL(location.href);
+ if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');
+ try{history.replaceState(null,'',u)}catch{}
+});
+all('[data-open]').forEach(btn=>btn.onclick=()=>q('dialog').showModal());
+goals.forEach((btn,i)=>btn.onclick=()=>select(i));
+q('dialog').onclick=e=>{
+ const b=q('dialog').getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom){
+  if(e.target===q('dialog'))q('dialog').close();
+ }
+};
+all('a[href="#start"]').forEach(a=>a.onclick=()=>{if(simple())paint(0)});
+all('[data-turn]').forEach(b=>b.onclick=()=>{turn+=Number(b.dataset.turn)*.52;paint(progress)});
+let drag;
+art.onpointerdown=e=>{
+ if(!ready||!active)return;
+ drag=[turn,e.clientX];art.setPointerCapture(e.pointerId);
+};
+art.onpointermove=e=>{if(drag){turn=drag[0]+(e.clientX-drag[1])*.009;watch()}};
+art.onpointercancel=art.onpointerup=()=>drag=null;
+window.sceneReady=ok=>{ready=ok;q('.poster').hidden=ok;show(active);paint(progress)};
+language(en);paint(0);watch();
+for(const event of ['pointerdown','wheel','touchstart','keydown'])window.addEventListener(event,prepare,{once:true,passive:true});
+addEventListener('scroll',watch,{passive:true});addEventListener('resize',watch);
+reduce.addEventListener('change',watch);
 })();
 </script>
 
-<script type="module">
-import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
-
-// Let the text paint first; build the 3D scene when the browser is idle
-await new Promise((r) => ("requestIdleCallback" in window ? requestIdleCallback(r, { timeout: 1200 }) : setTimeout(r, 300)));
-
-const canvas = document.getElementById("gl");
-const stage = document.getElementById("stage");
-const H = window.hantel;
-
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-} catch (e) {
-  canvas.remove(); // text-only fallback
-  throw e;
-}
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.9;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-const scene = new THREE.Scene();
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
-
-const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-
-// Lights: key for shadow, warm brand rim from behind
-const key = new THREE.DirectionalLight(0xffffff, 1.4);
-key.position.set(3, 8, 5);
-key.castShadow = true;
-key.shadow.mapSize.set(1024, 1024);
-Object.assign(key.shadow.camera, { left: -6, right: 6, top: 4, bottom: -4, near: 1, far: 20 });
-key.shadow.radius = 6;
-scene.add(key);
-const rim = new THREE.DirectionalLight(0xe8622c, 2.2);
-rim.position.set(-6, 2, -5);
-scene.add(rim);
-
-// Materials
-const chrome = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.04 });
-const brushed = new THREE.MeshStandardMaterial({ color: 0xd8dadd, metalness: 1, roughness: 0.32 });
-const plateMat = new THREE.MeshPhysicalMaterial({ color: 0xaeb3ba, metalness: 1, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.85 });
-const glowMat = new THREE.MeshBasicMaterial({ color: 0xe8622c, transparent: true, opacity: 0, toneMapped: false });
-
-const rig = new THREE.Group();   // bump + sway
-const bar = new THREE.Group();   // the barbell (yaw)
-const roller = new THREE.Group(); // roll around the bar axis
-bar.add(roller);
-rig.add(bar);
-scene.add(rig);
-
-const alongX = (geo) => { geo.rotateZ(Math.PI / 2); return geo; };
-const cyl = (r, len, mat, x = 0, seg = 64) => {
-  const m = new THREE.Mesh(alongX(new THREE.CylinderGeometry(r, r, len, seg)), mat);
-  m.position.x = x; m.castShadow = true; roller.add(m); return m;
-};
-
-// Shaft (brushed grip in the middle, chrome between grip and collars)
-cyl(0.07, 3.0, brushed);
-cyl(0.07, 0.5, chrome, -1.72); cyl(0.07, 0.5, chrome, 1.72);
-// Collars
-for (const s of [-1, 1]) {
-  cyl(0.19, 0.12, chrome, s * 2.02);
-  cyl(0.15, 0.06, chrome, s * 2.11);
-  // Sleeves
-  cyl(0.115, 1.75, chrome, s * 3.0);
-  const cap = cyl(0.125, 0.05, chrome, s * 3.88);
-}
-
-// Plates: solid extruded rings (rim, face, hub) with bevels, so every face is closed
-function ringGeo(outer, inner, depth, bevel) {
-  const shape = new THREE.Shape().absarc(0, 0, outer, 0, Math.PI * 2, false);
-  shape.holes.push(new THREE.Path().absarc(0, 0, inner, 0, Math.PI * 2, true));
-  const g = new THREE.ExtrudeGeometry(shape, {
-    depth, curveSegments: 128, bevelEnabled: true,
-    bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4,
-  });
-  g.translate(0, 0, -depth / 2);
-  g.rotateY(Math.PI / 2); // plate axis along the bar (x)
-  return g;
-}
-
-// Machined face: fine concentric grooves + engraved lettering around the ring
-function faceTextures(R) {
-  const N = 1024, c = N / 2, px = N / (2 * R);
-  const make = (grooves) => {
-    const cv = document.createElement("canvas");
-    cv.width = cv.height = N;
-    const x = cv.getContext("2d");
-    x.fillStyle = grooves ? "#808080" : "#ffffff";
-    x.fillRect(0, 0, N, N);
-    if (grooves) {
-      for (let r = 0.3 * px; r < R * px; r += 2.2) {
-        x.strokeStyle = Math.random() > 0.5 ? "#8c8c8c" : "#747474";
-        x.lineWidth = 1.1;
-        x.beginPath(); x.arc(c, c, r, 0, Math.PI * 2); x.stroke();
-      }
-    }
-    const text = "HEBELWERK · 10 KG · HEBELWERK · 10 KG · ";
-    const rr = (R - 0.27) * px;
-    x.font = `600 ${Math.round(0.13 * px)}px "JetBrains Mono", monospace`;
-    x.fillStyle = grooves ? "#2a2a2a" : "#8f959c";
-    x.textAlign = "center"; x.textBaseline = "middle";
-    const step = (Math.PI * 2) / text.length;
-    for (let i = 0; i < text.length; i++) {
-      const a = i * step - Math.PI / 2;
-      x.save();
-      x.translate(c + Math.cos(a) * rr, c + Math.sin(a) * rr);
-      x.rotate(a + Math.PI / 2);
-      x.fillText(text[i], 0, 0);
-      x.restore();
-    }
-    const t = new THREE.CanvasTexture(cv);
-    t.repeat.set(1 / (2 * R), 1 / (2 * R));
-    t.offset.set(0.5, 0.5);
-    t.anisotropy = 8;
-    if (!grooves) t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  };
-  return { map: make(false), bump: make(true) };
-}
-
-function plateParts(R) {
-  const tex = faceTextures(R);
-  const faceMat = new THREE.MeshPhysicalMaterial({
-    color: 0xc9cdd3, metalness: 1, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.06,
-    map: tex.map, bumpMap: tex.bump, bumpScale: 1.2,
-  });
-  return [
-    [ringGeo(R - 0.035, R - 0.16, 0.2, 0.03), plateMat], // raised rim
-    [ringGeo(R - 0.15, 0.34, 0.13, 0.012), faceMat],     // recessed machined face
-    [ringGeo(0.335, 0.13, 0.2, 0.03), plateMat],         // raised hub
-  ];
-}
-const PLATE_W = 0.3;
-const radii = [1.2, 1.2, 0.98, 0.98];
-const plates = [];
-for (let i = 0; i < 4; i++) {
-  const parts = plateParts(radii[i]);
-  const ring = new THREE.TorusGeometry(radii[i] - 0.005, 0.012, 8, 160);
-  ring.rotateY(Math.PI / 2);
-  for (const s of [-1, 1]) {
-    const g = new THREE.Group();
-    for (const [geo, mat] of parts) {
-      const m = new THREE.Mesh(geo, mat);
-      m.castShadow = true;
-      g.add(m);
-    }
-    const r = new THREE.Mesh(ring, glowMat);
-    r.position.x = s * 0.13; g.add(r); // outer face only
-    const target = s * (2.33 + i * PLATE_W);
-    const out = s * (7.5 + i * 0.6);
-    g.position.x = out;
-    g.visible = false;
-    roller.add(g);
-    plates.push({ g, s, step: i + 1, target, out, from: out, to: out, t0: 0, landed: false });
-  }
-}
-
-// Floor that only shows the shadow
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.45 }));
-floor.rotation.x = -Math.PI / 2;
-floor.position.y = -1.24;
-floor.receiveShadow = true;
-scene.add(floor);
-
-// Layout: where the bar sits on screen and how big it is
-let W = 1, Hh = 1;
-function layout() {
-  W = stage.clientWidth; Hh = canvas.clientHeight || stage.clientHeight;
-  renderer.setSize(W, Hh, false);
-  const mobile = W <= 800;
-  const cx = mobile ? W * 0.5 : W * 0.71;
-  const cy = mobile ? Hh * 0.28 : Hh * 0.52;
-  const frac = mobile ? 0.92 : 0.5;       // share of screen width the bar spans
-  const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const barLen = 8.2;
-  let d = (barLen * Hh) / (2 * tan * frac * W);
-  d = Math.max(d, 2.6 / (2 * tan * (mobile ? 0.36 : 0.5)));
-  camera.aspect = W / Hh;
-  camera.position.set(0, d * 0.2, d);
-  camera.lookAt(0, 0, 0);
-  camera.setViewOffset(W, Hh, W / 2 - cx, Hh / 2 - cy, W, Hh);
-  camera.updateProjectionMatrix();
-}
-addEventListener("resize", layout);
-layout();
-
-// Animation
-const easeOutBack = (x) => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
-const easeIn = (x) => x * x * x;
-const DUR = 900;
-let bumpAt = -1e9, glow = 0, glowTarget = 0;
-
-function applyStep(n, instant) {
-  const now = performance.now();
-  for (const p of plates) {
-    const load = p.step <= n;
-    const dest = load ? p.target : p.out;
-    if (p.to === dest) continue;
-    p.from = p.g.position.x; p.to = dest; p.landed = !load;
-    p.t0 = now + (load ? (p.s > 0 ? 90 : 0) : 0);
-    p.g.visible = true;
-    if (instant) { p.g.position.x = dest; p.t0 = now - DUR; p.landed = true; p.g.visible = load; }
-  }
-  glowTarget = n === 4 ? 1 : 0;
-  if (instant) glow = glowTarget;
-}
-addEventListener("hantel:step", (e) => applyStep(e.detail, false));
-applyStep(H.reduce ? 4 : Math.max(0, H.step), true);
-
-let visible = true;
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
-
-let sway = 0, roll = 0;
-function frame(now) {
-  requestAnimationFrame(frame);
-  if (!visible && !H.reduce) return;
-
-  for (const p of plates) {
-    const k = Math.min(1, Math.max(0, (now - p.t0) / DUR));
-    const loading = p.to === p.target;
-    const e = loading ? easeOutBack(k) : easeIn(k);
-    p.g.position.x = p.from + (p.to - p.from) * e;
-    p.g.rotation.x = (1 - k) * (loading ? 2.2 : -2.2) * p.s; // spins while sliding
-    if (loading && k === 1 && !p.landed) { p.landed = true; bumpAt = now; }
-    if (!loading && k === 1) p.g.visible = false;
-  }
-
-  // landing bump: short damped drop + wobble
-  const tb = (now - bumpAt) / 1000;
-  const bump = tb < 1.2 ? Math.exp(-tb * 7) * Math.cos(tb * 28) : 0;
-  rig.position.y = -0.05 * bump;
-  rig.rotation.z = 0.012 * bump;
-
-  // scroll turns the bar so reflections travel across the chrome
-  const targetYaw = H.reduce ? 0.3 : 0.9 - H.progress * 0.6;
-  sway += (targetYaw - sway) * 0.08;
-  bar.rotation.y = sway + (H.reduce ? 0 : Math.sin(now / 2600) * 0.025);
-  bar.rotation.x = 0.06;
-  // the bar rolls with the scroll, the lettering on the plates makes it visible
-  roll += ((H.reduce ? 0 : H.progress * Math.PI * 1.5) - roll) * 0.08;
-  roller.rotation.x = roll;
-
-  glow += (glowTarget - glow) * 0.06;
-  glowMat.opacity = glow;
-  rim.intensity = 2.2 + glow * 2.5;
-
-  renderer.render(scene, camera);
-}
-requestAnimationFrame(frame);
-requestAnimationFrame(() => canvas.classList.add("ready"));
-</script>
-</body>
-</html>
+</body></html>
