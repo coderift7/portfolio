@@ -13,7 +13,6 @@ export function PortfolioControls({ lang, route }: { lang: Language; route: Port
   const [suffix, setSuffix] = useState("");
   const trigger = useRef<HTMLButtonElement>(null);
   const home = portfolioHref(lang, "home");
-  const fitness = portfolioHref(lang, "fitness");
   const section = (id: string) => `${route === "home" ? "" : home}#${id}`;
 
   useEffect(() => {
@@ -45,7 +44,6 @@ export function PortfolioControls({ lang, route }: { lang: Language; route: Port
         <a href={section("beispiel")} onClick={() => setOpen(false)}>{en ? "Client work" : "Kundenprojekte"}</a>
         <a href={section("produkte")} onClick={() => setOpen(false)}>{en ? "My products" : "Eigene Produkte"}</a>
         <a href={section("leistungen")} onClick={() => setOpen(false)}>{en ? "Services" : "Leistungen"}</a>
-        <a href={fitness} aria-current={route === "fitness" ? "page" : undefined}>{en ? "For trainers" : "Für Trainer"}</a>
         <a href={section("ueber-mich")} onClick={() => setOpen(false)}>{en ? "About me" : "Über mich"}</a>
         <InquiryButton className="contact">{en ? "Contact" : "Kontakt"}</InquiryButton>
       </nav>

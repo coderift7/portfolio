@@ -289,19 +289,21 @@ test.describe("JavaScript disabled", () => {
   });
 });
 
-test("About link in navigation, website check under services", async ({ page }) => {
+test("About link in navigation, website check and trainer page under services", async ({ page }) => {
   for (const prefix of ["/", "/en/"]) {
     await page.goto(prefix + "website-check/");
     const menu = page.locator("button[aria-controls='portfolio-nav']");
     const open = async () => { if (await menu.isVisible()) await menu.click() };
     await open();
     const nav = page.locator("#portfolio-nav");
-    await expect(nav.locator('a[href*="website-check"]')).toHaveCount(0);
+    await expect(nav.locator('a[href*="website-check"], a[href*="fuer-fitness"]')).toHaveCount(0);
     await nav.getByRole("link", { name: prefix === "/" ? "Über mich" : "About me" }).click();
     await expect(page).toHaveURL(prefix + "#ueber-mich");
     await expect(page.locator("#about-heading")).toBeInViewport();
     await open();
+    await expect(nav.locator('a[href*="fuer-fitness"]')).toHaveCount(0);
     await nav.locator('a[href="#leistungen"]').click();
+    await expect(page.locator(`#leistungen a[href="${prefix}fuer-fitness/"]`)).toBeVisible();
     await page.locator('#leistungen a[href="#website-check"]').click();
     await expect(page.locator("#website-check")).toBeInViewport();
   }
