@@ -44,10 +44,10 @@ const stories = [
 
 const GalleryContext = createContext<((view: View) => void) | null>(null);
 
-function GalleryImage({ view, lang, eager = false }: { view: View; lang: Language; eager?: boolean }) {
+function GalleryImage({ view, lang, eager = false, decorative = false }: { view: View; lang: Language; eager?: boolean; decorative?: boolean }) {
   const [src, width, height, de, en] = galleryImages[view];
 
-  return <Image src={src} width={width} height={height} alt={lang === "en" ? en : de} loading={eager ? "eager" : "lazy"} />;
+  return <Image src={src} width={width} height={height} alt={decorative ? "" : lang === "en" ? en : de} loading={eager ? "eager" : "lazy"} />;
 }
 
 export function GalleryProvider({ children, lang }: { children: ReactNode; lang: Language }) {
@@ -117,16 +117,17 @@ export function Exhibit({ lang }: { lang: Language }) {
   const en = lang === "en";
   return (
     <figure className="exhibit">
-      <GalleryButton className="stage" view="desktop" narrowView="mobile" label={en ? "Enlarge Body Process screenshot" : "Body Process vergrößern"}>
+      <GalleryButton className="stage" view="desktop" narrowView="mobile">
+        <span className="sr-only">{en ? "Enlarge Body Process screenshot" : "Body Process vergrößern"}</span>
         <svg className="lines" aria-hidden="true" viewBox="0 0 700 570" preserveAspectRatio="xMidYMid slice">
           {Array.from({ length: 38 }, (_, i) => <path key={i} d={`M${-320 + i * 24} -90 C${260 + i * 13} 70 ${-250 + i * 17} 440 ${460 + i * 17} 720`} />)}
         </svg>
         <span className="screen">
-          <span className="chrome" aria-hidden="true"><i /><i /><i /><span>body-process.de</span></span>
-          <GalleryImage lang={lang} view="desktop" eager />
+          <span className="chrome"><i /><i /><i /><span>body-process.de</span></span>
+          <GalleryImage lang={lang} view="desktop" eager decorative />
         </span>
-        <span className="phone"><GalleryImage lang={lang} view="training" /></span>
-        <span className="mobile-shot"><GalleryImage lang={lang} view="mobile" eager /></span>
+        <span className="phone"><GalleryImage lang={lang} view="training" decorative /></span>
+        <span className="mobile-shot"><GalleryImage lang={lang} view="mobile" eager decorative /></span>
         <span className="enlarge"><Maximize aria-hidden="true" size={18} /></span>
       </GalleryButton>
       <figcaption><a href="#beispiel">Body Process <ArrowUpRight aria-hidden="true" size={18} /></a><span>Personal Training</span></figcaption>

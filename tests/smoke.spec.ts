@@ -117,7 +117,14 @@ test("customer work and both safely linked demos are still available", async ({ 
   await page.goto("/");
   const section = page.locator("#projekte");
   await expect(section.locator("h3")).toHaveText(["HEBELWERK – Personal Trainer", "Café Morgenlicht"]);
-  await expect(section.getByText("Demo", { exact: true })).toHaveCount(2);
+  const demoLinks = section.getByRole("link", { name: /^Demo öffnen / });
+  await expect(demoLinks).toHaveCount(2);
+  for (const link of await demoLinks.all()) {
+    await expect(link.locator(".demo-open")).toBeVisible();
+    await expect(link.locator(".demo-open")).toContainText("Demo öffnen");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+  }
   await expect(section.getByRole("link", { name: /HEBELWERK/ })).toHaveAttribute("href", "/demo/hantel/");
   await expect(section.getByRole("link", { name: /Café Morgenlicht/ })).toHaveAttribute("href", "/demo/cafe/");
   const clientLinks = [

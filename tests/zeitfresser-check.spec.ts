@@ -75,7 +75,7 @@ test("footer navigation links to /zeitfresser-check/", async ({ page }) => {
 
 test("home shows the barbell demo as a labelled demo card", async ({ page }) => {
   await page.goto("/");
-  const card = page.locator("#projekte").getByText("HEBELWERK – Personal Trainer");
+  const card = page.locator("#projekte").getByRole("heading", { name: "HEBELWERK – Personal Trainer", exact: true });
   await expect(card).toBeVisible();
   await expect(page.locator('#projekte a[href="/demo/hantel/"]').first()).toBeAttached();
 });

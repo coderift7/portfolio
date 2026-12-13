@@ -48,6 +48,82 @@ test("the English homepage separates the product links from their social account
   await expect(about.getByRole("link", { name: "CC BY-SA 3.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/3.0/");
 });
 
+test("the About link opens the section and keeps it visible in both languages", async ({ page }) => {
+  await page.goto("/#ueber-mich");
+  const heading = page.locator("#about-heading");
+  const intro = page.locator("#ueber-mich");
+  const portrait = intro.getByRole("img", { name: "Michael Höger", exact: true });
+  await expect(portrait).toHaveAttribute("src", await page.locator(".person .headshot").getAttribute("src") ?? "");
+  const size = await portrait.boundingBox();
+  const heroSize = await page.locator(".person .headshot").boundingBox();
+  expect(size!.width).toBeGreaterThan(heroSize!.width);
+  expect(size!.width).toBeCloseTo(size!.height, 0);
+  await expect(heading).toBeInViewport();
+  await expect(intro).toContainText("Hallo, ich bin Michael und habe im Jahre 1974 in Koblenz das Licht der Welt erblickt.");
+  await expect(intro).toContainText("mit meiner Frau Lina in Limburg an der Lahn");
+  await expect(intro.getByRole("img", { name: "Lina und Michael in den Dünen" })).toBeVisible();
+  await expect(intro).toContainText("Krafttraining und Cardio");
+  await expect(intro).toContainText("Q und Doc");
+  await expect(intro).toContainText("im Nebengewerbe");
+  const english = page.getByRole("link", { name: "English", exact: true });
+  await expect(english).toHaveAttribute("href", "/en/#ueber-mich");
+  await english.click();
+  await expect(page).toHaveURL("/en/#ueber-mich");
+  await expect(heading).toBeInViewport();
+  await expect(intro).toContainText("Koblenz, Germany, in 1974");
+  await expect(intro).toContainText("with my wife, Lina.");
+  await expect(intro.getByRole("img", { name: "Lina and Michael together in the dunes" })).toBeVisible();
+  await expect(intro).toContainText("Strength training and cardio");
+  await expect(intro).toContainText("Q and Doc");
+  await expect(intro).toContainText("part-time business building websites and apps");
+  await page.reload();
+  await expect(heading).toBeInViewport();
+});
+
+test("the training paragraph uses the Kinevato wordmark once in each language", async ({ page }) => {
+  for (const en of [false, true]) {
+    await page.goto(en ? "/en/#ueber-mich" : "/#ueber-mich");
+    const sentence = page.locator("#ueber-mich .about-training p:last-child");
+    const wordmark = sentence.getByRole("img", { name: "Kinevato", exact: true });
+    await wordmark.scrollIntoViewIfNeeded();
+    await expect(wordmark).toHaveAttribute("src", "/images/portfolio/kinevato-logo.webp");
+    await expect(wordmark).toHaveCSS("display", "inline-block");
+    await expect(sentence).not.toContainText("Kinevato");
+    await expect(sentence).toContainText(en ? "to make it easier" : "auch anderen leichter machen.");
+  }
+});
+
+test("the assistant portraits follow the Star Trek story in both languages", async ({ page }) => {
+  for (const en of [false, true]) {
+    await page.goto(en ? "/en/#q-und-doc" : "/#q-und-doc");
+    const pair = page.locator("#q-und-doc");
+    await expect(pair.locator("strong")).toHaveText(en ? ["Codex aka Q", "Claude Code aka Doc"] : ["Codex alias Q", "Claude Code alias Doc"]);
+    await expect(pair.locator("small")).toContainText(en ? "AI-generated" : "KI-generierte");
+    await expect(pair.locator("xpath=preceding-sibling::p[1]")).toContainText(en ? "know why." : "auch, warum.");
+    await expect(pair.locator("xpath=following-sibling::p[1]")).toContainText(en ? "part-time business" : "Nebengewerbe");
+    await pair.scrollIntoViewIfNeeded();
+    const portraits = pair.getByRole("img");
+    await expect(portraits).toHaveCount(2);
+    await expect(portraits.first()).toHaveCSS("object-position", "0% 50%");
+    await expect(portraits.last()).toHaveCSS("object-position", "100% 50%");
+  }
+});
+
+test("the walk collage follows the personal story with provenance in both languages", async ({ page }) => {
+  for (const en of [false, true]) {
+    await page.goto(en ? "/en/#lieblingsorte" : "/#lieblingsorte");
+    const walks = page.locator("#lieblingsorte");
+    await expect(walks.locator("p")).toContainText(en ? "banks of the Lahn in Balduinstein." : "Am liebsten gehe ich in Balduinstein am Ufer der Lahn entlang.");
+    const photos = walks.getByRole("img");
+    await expect(photos).toHaveCount(5);
+    await expect(walks.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+    await expect(walks.locator("figcaption strong")).toContainText(/Balduinstein.*Herthasee/);
+    await expect(walks.locator("figcaption")).toContainText("Whgler");
+    await walks.scrollIntoViewIfNeeded();
+    await photos.evaluateAll((items) => Promise.all(items.map((img) => (img as HTMLImageElement).decode())));
+  }
+});
+
 test("the family postcard links to the original scan in both languages", async ({ page }) => {
   for (const en of [false, true]) {
     await page.goto(en ? "/en/" : "/");
@@ -55,7 +131,7 @@ test("the family postcard links to the original scan in both languages", async (
     await expect(music).toContainText("Musikverein Polch");
     await expect(music).toContainText(en ? "circa 1910" : "um 1910");
     await expect(music).toContainText(en ? "Restored and colourised with AI" : "Mit KI restauriert und koloriert");
-    const photo = music.getByRole("img");
+    const photo = music.locator("figure").getByRole("img");
     await photo.scrollIntoViewIfNeeded();
     await expect(photo).toHaveAttribute("src", "/images/portfolio/orchester-hoeger-farbe.webp");
     await expect.poll(() => photo.evaluate((img) => (img as HTMLImageElement).naturalWidth)).toBe(996);
@@ -196,4 +272,51 @@ test.describe("JavaScript disabled", () => {
     await expect(form.getByRole("button", { name: "Request a free website check" })).toBeDisabled();
     await expect(form.getByRole("link", { name: "michael@hoeger.dev" })).toHaveAttribute("href", "mailto:michael@hoeger.dev");
   });
+});
+
+test("About link in navigation, website check under services", async ({ page }) => {
+  for (const prefix of ["/", "/en/"]) {
+    await page.goto(prefix + "website-check/");
+    const menu = page.locator("button[aria-controls='portfolio-nav']");
+    const open = async () => { if (await menu.isVisible()) await menu.click() };
+    await open();
+    const nav = page.locator("#portfolio-nav");
+    await expect(nav.locator('a[href*="website-check"]')).toHaveCount(0);
+    await nav.getByRole("link", { name: prefix === "/" ? "Über mich" : "About me" }).click();
+    await expect(page).toHaveURL(prefix + "#ueber-mich");
+    await expect(page.locator("#about-heading")).toBeInViewport();
+    await open();
+    await nav.locator('a[href="#leistungen"]').click();
+    await page.locator('#leistungen a[href="#website-check"]').click();
+    await expect(page.locator("#website-check")).toBeInViewport();
+  }
+});
+
+test("paired previews show both current devices and link to the right demo", async ({ page }) => {
+  for (const en of [false, true]) {
+    await page.goto(en ? "/en/" : "/");
+    for (const [demo, asset] of [["hantel", "hantel"], ["cafe", "cafe-morgenlicht"]]) {
+      const link = page.locator(`#projekte a[href^="/demo/${demo}/"]`);
+      await expect(link).toHaveAttribute("href", `/demo/${demo}/${en && demo === "hantel" ? "?lang=en" : ""}`);
+      await expect(link).toHaveAccessibleName(`${en ? "Open demo" : "Demo öffnen"} ${demo === "hantel" ? "HEBELWERK – Personal Trainer" : "Café Morgenlicht"} (${en ? "Laptop and mobile" : "Laptop und Handy"})`);
+      await expect(link).toHaveAttribute("target", "_blank");
+      await link.scrollIntoViewIfNeeded();
+      const screens = link.locator("img");
+      await expect(screens).toHaveCount(2);
+      for (const [i, view] of ["desktop", "mobile"].entries()) {
+        const image = screens.nth(i);
+        await expect(image).toBeVisible();
+        await expect(image).toHaveAttribute("src", new RegExp(`/${asset}-${view}[.][^/]+[.]webp$`));
+        await image.evaluate((img: HTMLImageElement) => img.decode());
+      }
+      const [laptop, phone] = await screens.evaluateAll((images) => images.map((img) => {
+        const { left, right, width, height } = img.getBoundingClientRect();
+        return { left, right, width, height };
+      }));
+      expect(laptop.right).toBeLessThan(phone.left);
+      expect(laptop.width / laptop.height).toBeCloseTo(1.6, 1);
+      expect(phone.width / phone.height).toBeCloseTo(390 / 844, 1);
+      expect(phone.right).toBeLessThanOrEqual(page.viewportSize()!.width);
+    }
+  }
 });

@@ -1,4 +1,8 @@
 import Image from "next/image";
+import hebelwerkDesktop from "../../../public/images/hantel-desktop.webp";
+import hebelwerkMobile from "../../../public/images/hantel-mobile.webp";
+import cafeDesktop from "../../../public/images/cafe-morgenlicht-desktop.webp";
+import cafeMobile from "../../../public/images/cafe-morgenlicht-mobile.webp";
 import { ArrowUpRight, Instagram } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import ProvenExpertSeal from "@/components/ProvenExpertSeal";
@@ -14,7 +18,7 @@ import { HomeSchema, BreadcrumbSchema, FaqSchema, fitnessFaq } from "./seo";
 const imageRoot = "/images/portfolio/";
 const logos = {
   "trainerfinden-logo.svg": [180, 39],
-  "kinevato-logo.webp": [550, 183],
+  "kinevato-logo.webp": [550, 184],
   "gymatlas.png": [128, 128],
   "athlevato-ink.svg": [181, 26],
 } as const;
@@ -124,11 +128,12 @@ export default function HomePages({ lang, fitness = false }: { lang: Language; f
             </div>
             <div>
               {services.map((topic) => <InquiryButton key={topic} topic={topic} className="service">{inquiryTopics[topic][lang][0]}</InquiryButton>)}
+              <a href="#website-check">{en ? "Free website check" : "Kostenloser Website-Check"} <ArrowUpRight aria-hidden="true" size={18} /></a>
               <a href={fitnessLink}>{en ? "Websites for trainers" : "Website für Trainer"} <ArrowUpRight aria-hidden="true" size={18} /></a>
             </div>
           </section>
-          <About lang={lang} />
           <CheckSection lang={lang} />
+          <About lang={lang} />
           <section className="wrap portfolio-contact" id="kontakt">
             <h2>{en ? "Get in touch" : "Kontakt"}</h2>
             <ul className="contact-methods" role="list">
@@ -154,36 +159,47 @@ function About({ lang }: { lang: Language }) {
   const en = lang === "en";
   return (
     <section className="wrap about" id="ueber-mich" aria-labelledby="about-heading">
-      <div className="about-row">
+      <div className="about-intro">
         <div>
-          <h2 id="about-heading">{en ? "About me" : "Über mich"}</h2>
+          <div className="about-heading">
+            <Image src="/images/michael-hero.webp" alt="Michael Höger" width={112} height={112} />
+            <h2 id="about-heading">{en ? "About me" : "Über mich"}</h2>
+          </div>
           <p>{en
-            ? "Hi, I’m Michael. I’m from Limburg an der Lahn, Germany, and I build websites and apps. I got into web design to earn some extra money on the side. What excites me most today is using AI to bring my own ideas to life."
-            : "Hallo, ich bin Michael. Ich komme aus Limburg an der Lahn und entwickle Websites und Apps. Zum Webdesign kam ich, weil ich mir nebenbei etwas verdienen wollte. Was mich heute besonders begeistert, ist, wie ich mit KI eigene Ideen umsetzen kann."}</p>
-          <p>{en
-            ? "I’ve been training since I was 16. Sometimes I take a few weeks off, sometimes a few months. But I always come back to it. That’s exactly what I want to make easier for others. Kinevato is part of that idea."
-            : "Ich trainiere, seit ich 16 bin. Manchmal pausiere ich ein paar Wochen, manchmal auch Monate. Aber ich fange immer wieder an. Genau das möchte ich auch anderen leichter machen. Kinevato ist ein Teil dieser Idee."}</p>
+            ? "Hi, I’m Michael. I first saw the light of day in Koblenz, Germany, in 1974. These days I live in Limburg an der Lahn with my wife, Lina."
+            : "Hallo, ich bin Michael und habe im Jahre 1974 in Koblenz das Licht der Welt erblickt. Heute bin ich mit meiner Frau Lina in Limburg an der Lahn zu Hause."}</p>
         </div>
-        <figure>
+        <figure className="about-memories">
           <Image
+            className="about-river"
             src={imageRoot + "limburg-lahn.jpg"}
             width={960}
             height={720}
             alt={en ? "Limburg Cathedral and Erbacher Hof from the Old Lahn Bridge" : "Limburger Dom und Erbacher Hof von der Alten Lahnbrücke"}
           />
+          <Image
+            className="about-couple"
+            src={imageRoot + "duenen.webp"}
+            width={1280}
+            height={960}
+            alt={en ? "Lina and Michael together in the dunes" : "Lina und Michael in den Dünen"}
+          />
           <figcaption className="image-attribution">
-            <a href="https://commons.wikimedia.org/wiki/File:Limburger_Dom_and_Erbacher_Hof_seen_from_Alte_Lahnbr%C3%BCcke_in_Limburg_an_der_Lahn.jpg" lang="en" rel="noreferrer">Limburger Dom and Erbacher Hof seen from Alte Lahnbrücke in Limburg an der Lahn</a>
+            <a href="https://commons.wikimedia.org/wiki/File:Limburger_Dom_and_Erbacher_Hof_seen_from_Alte_Lahnbr%C3%BCcke_in_Limburg_an_der_Lahn.jpg" rel="noreferrer">{en ? "Limburg Cathedral from the Old Lahn Bridge" : "Limburger Dom von der Alten Lahnbrücke"}</a>
             {" · © CaStein · Wikimedia Commons · "}
             <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a>
           </figcaption>
         </figure>
       </div>
-      <div className="about-row about-music">
+      <div className="about-music">
         <div>
+          <h3>{en ? "My first drum kit" : "Mein erstes Schlagzeug"}</h3>
           <p>{en
-            ? "And then there’s music. My first drum kit was in my parents’ kitchen. I was about four, and all I needed were a few pots and two wooden spoons. Later I learned to read music and play the clarinet. When I was about twelve or thirteen, I played in the local band, Musikverein Polch e. V."
-            : "Und dann ist da noch die Musik. Mein erstes Schlagzeug stand in der Küche meiner Eltern. Ich war ungefähr vier und brauchte dafür nur ein paar Töpfe und zwei Kochlöffel. Später lernte ich Noten lesen und Klarinette spielen. Mit etwa zwölf oder dreizehn spielte ich im Musikverein Polch e. V."}</p>
-          <InquiryButton>{en ? "Get in touch" : "Kontakt aufnehmen"}</InquiryButton>
+            ? "Music was my first love. When I was about four, I pulled the pots out of my parents’ kitchen cupboard, grabbed two wooden spoons and had myself a drum kit. I’ll have to ask my mum whether my parents were quite as thrilled as I was."
+            : "Meine erste große Leidenschaft war die Musik. Mit ungefähr vier Jahren holte ich die Töpfe aus dem Küchenschrank meiner Eltern, schnappte mir zwei Kochlöffel und schon hatte ich mein erstes Schlagzeug. Ob meine Eltern meine Begeisterung damals geteilt haben, müsste ich meine Mutter noch einmal fragen."}</p>
+          <p>{en
+            ? "Later I learned to read music and play the clarinet. When I was twelve or thirteen, I played in the local band, Musikverein Polch e. V. Music ran in the family long before I came along. One of my most treasured possessions is a postcard of the Höger family’s all-female salon orchestra from around 1910."
+            : "Später lernte ich Noten lesen und Klarinette spielen. Mit zwölf oder dreizehn spielte ich dann im Musikverein Polch e. V. Dass die Musik bei uns in der Familie schon lange vor mir eine Rolle spielte, zeigt eine Postkarte, die mir besonders am Herzen liegt. Sie zeigt das Salon-Damen-Orchester der Familie Höger um 1910."}</p>
         </div>
         <figure>
           <Image
@@ -205,6 +221,67 @@ function About({ lang }: { lang: Language }) {
             </span>
           </figcaption>
         </figure>
+        <div className="about-training">
+          <h3>{en ? "Starting again" : "Immer wieder anfangen"}</h3>
+          <p>{en
+            ? "I started going to the gym at 16. Strength training and cardio have been part of my life ever since. I’d be stretching the truth if I said I’d trained consistently all those years. Sometimes I took a few weeks off, sometimes a few months. But I always went back."
+            : "Mit 16 kam das Fitnessstudio dazu. Seitdem gehören Krafttraining und Cardio zu meinem Leben. Wenn ich jetzt behaupten würde, ich hätte all die Jahre durchgehend trainiert, müsste ich allerdings ein bisschen schummeln. Manchmal waren es ein paar Wochen Pause, manchmal auch ein paar Monate. Aber ich habe immer wieder angefangen."}</p>
+          <p>
+            {en ? "I’m building " : "Genau diesen Wiedereinstieg möchte ich mit\u00a0"}
+            <Image
+              className="kinevato-wordmark"
+              src={imageRoot + "kinevato-logo.webp"}
+              alt="Kinevato"
+              width={logos["kinevato-logo.webp"][0]}
+              height={logos["kinevato-logo.webp"][1]}
+            />
+            {en ? " to make it easier for other people to get back into exercise, too." : " auch anderen leichter machen."}
+          </p>
+        </div>
+      </div>
+      <div className="about-tech">
+        <h3>{en ? "A little science fiction" : "Ein bisschen Science-Fiction"}</h3>
+        <p>{en
+            ? "As a Star Trek fan, I’m still waiting for someone to invent the transporter. In the meantime, I’ve been exploring a technology that sounded like science fiction to me just a few years ago. Since autumn 2022, I’ve been experimenting with artificial intelligence. My two AI assistants are called Q and Doc. If you know Star Trek, you’ll know why."
+            : "Als Star-Trek-Fan warte ich bis heute darauf, dass endlich jemand das Beamen erfindet. Bis es so weit ist, beschäftige ich mich mit einer Technik, die für mich vor ein paar Jahren selbst noch nach Science-Fiction klang. Seit dem Herbst 2022 probiere ich aus, was ich mit künstlicher Intelligenz alles machen kann. Meine beiden KI-Assistenten heißen übrigens Q und Doc. Wer Star Trek kennt, weiß jetzt auch, warum."}</p>
+        <div className="about-assistants" id="q-und-doc" role="group" aria-label={en ? "My AI assistants" : "Meine KI-Assistenten"}>
+            <div>
+              <Image src={imageRoot + "q-doc-portraits.webp"} width={1774} height={887} alt={en ? "Q from Star Trek" : "Q aus Star Trek"} />
+              <strong>Codex {en ? "aka" : "alias"} Q</strong>
+            </div>
+            <div>
+              <Image src={imageRoot + "q-doc-portraits.webp"} width={1774} height={887} alt={en ? "The Doctor from Star Trek: Voyager" : "Der Doktor aus Star Trek: Voyager"} />
+              <strong>Claude Code {en ? "aka" : "alias"} Doc</strong>
+            </div>
+            <small>{en ? "AI-generated portraits of the Star Trek characters" : "KI-generierte Porträts der Star-Trek-Figuren"}</small>
+          </div>
+        <p>{en
+            ? "Today I run a part-time business building websites and apps. My favourite moment is showing someone what their idea looks like on their own phone for the very first time."
+            : "Heute entwickle ich im Nebengewerbe Websites und Apps. Am liebsten ist mir dabei der Moment, in dem ich jemandem zum ersten Mal zeigen kann, wie seine Idee auf dem eigenen Handy aussieht."}</p>
+      </div>
+      <div className="about-outdoors" id="lieblingsorte">
+        <div className="walk-intro">
+          <h3>{en ? "Down by the water" : "Am liebsten am Wasser"}</h3>
+          <p>{en
+          ? "When I need a break from the screen or the gym, I head outdoors. Sometimes I go for a walk around Lake Herthasee. My favourite place to walk is along the banks of the Lahn in Balduinstein."
+          : "So gern ich am Rechner sitze oder im Fitnessstudio trainiere, zum Abschalten zieht es mich nach draußen. Dann drehe ich zum Beispiel eine Runde um den Herthasee. Am liebsten gehe ich in Balduinstein am Ufer der Lahn entlang."}</p>
+        </div>
+        <figure>
+          <div className="walk-photos">
+            <Image src={imageRoot + "balduinstein-lahn.jpg"} width={960} height={720} alt={en ? "The Lahn in Balduinstein, with Schaumburg Castle on the wooded hill" : "Die Lahn in Balduinstein mit der Schaumburg auf dem bewaldeten Hang"} />
+            <Image src={imageRoot + "see-am-ufer.webp"} width={1600} height={1200} alt={en ? "Autumn colours on Lake Herthasee, framed by branches" : "Herbstfarben am Herthasee, eingerahmt von Zweigen"} />
+            <Image src={imageRoot + "uferweg.webp"} width={1200} height={1600} alt={en ? "A sunlit path beneath the trees by the water" : "Ein sonniger Weg unter Bäumen am Wasser"} />
+            <Image src={imageRoot + "see-spiegelung.webp"} width={1280} height={961} alt={en ? "Trees reflected in the still blue lake" : "Bäume spiegeln sich im stillen blauen Wasser"} />
+            <Image src={imageRoot + "wintersonne.webp"} width={1280} height={721} alt={en ? "Winter sunlight falling through the trees onto the snow" : "Wintersonne fällt durch die Bäume auf den verschneiten Waldboden"} />
+          </div>
+          <figcaption className="image-attribution">
+            <strong>{en ? "Along the Lahn in Balduinstein and around Lake Herthasee" : "An der Lahn in Balduinstein und am Herthasee"}</strong>
+            <a href="https://commons.wikimedia.org/wiki/File:Balduinstein_Lahn_Schaumburg_2025a.jpg" rel="noreferrer">{en ? "View of Schaumburg Castle" : "Blick auf die Schaumburg"}</a>
+            {" · © Whgler, Wikimedia Commons · "}<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>
+            {en ? " (cropped for display) · Other photos from our family album" : " (Bildausschnitt) · Weitere Fotos aus unserem Familienalbum"}
+          </figcaption>
+        </figure>
+        <InquiryButton>{en ? "Get in touch" : "Kontakt aufnehmen"}</InquiryButton>
       </div>
     </section>
   );
@@ -213,8 +290,8 @@ function About({ lang }: { lang: Language }) {
 function MoreWork({ lang }: { lang: Language }) {
   const en = lang === "en";
   const demos = [
-    { name: "HEBELWERK – Personal Trainer", path: "hantel", width: 1440, height: 900 },
-    { name: "Café Morgenlicht", path: "cafe", width: 1440, height: 900 },
+    { name: "HEBELWERK – Personal Trainer", path: "hantel", desktop: hebelwerkDesktop, mobile: hebelwerkMobile },
+    { name: "Café Morgenlicht", path: "cafe", desktop: cafeDesktop, mobile: cafeMobile },
   ];
   return (
     <section className="wrap more-work" aria-labelledby="more-work-heading">
@@ -222,13 +299,26 @@ function MoreWork({ lang }: { lang: Language }) {
       <div className="detail-grid">
         {demos.map((demo) => (
           <article key={demo.path}>
-            <h3>{demo.name}</h3>
-            <span>Demo</span>
-            <figure>
-              <a href={`/demo/${demo.path}/${en && demo.path === "hantel" ? "?lang=en" : ""}`} target="_blank" rel="noopener noreferrer" aria-label={`${en ? "Open demo" : "Demo öffnen"}: ${demo.name}`}>
-                <Image src={`/images/${demo.path === "cafe" ? "cafe-morgenlicht" : demo.path}-desktop.webp`} alt={demo.name} width={demo.width} height={demo.height} />
-              </a>
-            </figure>
+            <h3 id={`title-${demo.path}`}>{demo.name}</h3>
+            <a
+              className="demo-preview"
+              href={`/demo/${demo.path}/${en && demo.path === "hantel" ? "?lang=en" : ""}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="demo-devices" aria-hidden="true">
+                <span className="demo-laptop">
+                  <Image src={demo.desktop} alt={`${demo.name} – ${en ? "Laptop preview" : "Laptopansicht"}`} />
+                </span>
+                <span className="demo-phone">
+                  <Image src={demo.mobile} alt={`${demo.name} – ${en ? "Mobile preview" : "Handyansicht"}`} />
+                </span>
+              </span>
+              <span className="demo-open">
+                {en ? "Open demo" : "Demo öffnen"}<span className="sr-only"> {demo.name} ({en ? "Laptop and mobile" : "Laptop und Handy"})</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </span>
+            </a>
           </article>
         ))}
       </div>

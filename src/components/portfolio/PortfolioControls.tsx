@@ -14,7 +14,6 @@ export function PortfolioControls({ lang, route }: { lang: Language; route: Port
   const trigger = useRef<HTMLButtonElement>(null);
   const home = portfolioHref(lang, "home");
   const fitness = portfolioHref(lang, "fitness");
-  const check = portfolioHref(lang, "check");
   const section = (id: string) => `${route === "home" ? "" : home}#${id}`;
 
   useEffect(() => {
@@ -35,8 +34,9 @@ export function PortfolioControls({ lang, route }: { lang: Language; route: Port
         trigger.current?.focus();
       }
     }}>
-      <a className="brand" href={home} aria-label={en ? "Michael Höger – Home" : "Michael Höger – Startseite"}>
+      <a className="brand" href={home}>
         <span lang="de" className="identity"><Logo /></span>
+        <span className="sr-only">{en ? "Home" : "Startseite"}</span>
       </a>
       <button ref={trigger} type="button" className="menu" aria-label={en ? "Menu" : "Menü"} aria-expanded={open} aria-controls="portfolio-nav" onClick={() => setOpen(!open)}>
         <span>{en ? "Menu" : "Menü"}</span><Menu aria-hidden="true" />
@@ -46,9 +46,7 @@ export function PortfolioControls({ lang, route }: { lang: Language; route: Port
         <a href={section("produkte")} onClick={() => setOpen(false)}>{en ? "My products" : "Eigene Produkte"}</a>
         <a href={section("leistungen")} onClick={() => setOpen(false)}>{en ? "Services" : "Leistungen"}</a>
         <a href={fitness} aria-current={route === "fitness" ? "page" : undefined}>{en ? "For trainers" : "Für Trainer"}</a>
-        <a href={route === "home" ? "#website-check" : check} aria-current={route === "check" ? "page" : undefined} onClick={() => setOpen(false)}>
-          {en ? "Website check" : "Website-Check"}
-        </a>
+        <a href={section("ueber-mich")} onClick={() => setOpen(false)}>{en ? "About me" : "Über mich"}</a>
         <InquiryButton className="contact">{en ? "Contact" : "Kontakt"}</InquiryButton>
       </nav>
       <div className="langs" role="group" aria-label={en ? "Language" : "Sprache"}>

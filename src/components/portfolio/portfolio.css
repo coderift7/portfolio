@@ -2082,8 +2082,109 @@ html[lang=en] .portfolio.thanks h1 {
   font-size: clamp(30px, 3.6vw, 51px);
 }
 
-.portfolio .more-work figure {
-  margin-top: 16px;
+.portfolio .more-work article {
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio .more-work .demo-preview {
+  display: block;
+  margin-top: auto;
+  padding-top: 10px;
+  border-radius: 10px;
+}
+
+.portfolio .demo-devices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21.5%;
+  align-items: end;
+  gap: 4.5%;
+  padding-left: 3%;
+  container-type: inline-size;
+}
+
+.portfolio .demo-laptop,
+.portfolio .demo-phone {
+  display: block;
+  position: relative;
+  background: #182529;
+  border: 1px solid #5e7075;
+  box-shadow: 0 6px 10px -7px #052d3290;
+}
+
+.portfolio .demo-laptop {
+  border-radius: 1.8cqi 1.8cqi 0 0;
+  padding: .81cqi;
+  margin-bottom: 1.8cqi;
+}
+
+.portfolio .demo-laptop::before,
+.portfolio .demo-laptop::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+}
+
+.portfolio .demo-laptop::before {
+  left: -4%;
+  width: 108%;
+  height: 2cqi;
+  background: linear-gradient(#b7c4c6, #839396 62%, #586d71);
+  border-radius: .25cqi .25cqi 1.6cqi 1.6cqi;
+  box-shadow: 0 3px 6px #16363722;
+}
+
+.portfolio .demo-laptop::after {
+  left: 42%;
+  width: 16%;
+  height: .85cqi;
+  background: #66797d;
+  border-radius: 0 0 .7cqi .7cqi;
+}
+
+.portfolio .demo-phone {
+  padding: .82cqi;
+  border-radius: 2.7cqi;
+}
+
+.portfolio .demo-phone::before {
+  content: "";
+  position: absolute;
+  width: 26%;
+  height: .88cqi;
+  border-radius: 1cqi;
+  top: 1.22cqi;
+  left: 37%;
+  background: #111;
+  z-index: 1;
+}
+
+.portfolio .more-work .demo-laptop img {
+  border-radius: .95cqi .95cqi 0 0;
+}
+
+.portfolio .more-work .demo-phone img {
+  border-radius: 1.75cqi;
+}
+
+.portfolio .demo-open {
+  display: block;
+  margin-top: 15px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #08685f;
+}
+
+.portfolio .demo-open svg {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -3px;
+}
+
+.portfolio .demo-preview:hover .demo-open,
+.portfolio .demo-preview:focus-visible .demo-open {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .portfolio .detail-grid {
@@ -2183,42 +2284,297 @@ html[lang=en] .portfolio.thanks h1 {
   }
 
 .portfolio .about {
-  padding-block: clamp(42px, 6vw, 88px);
+  --chapter: clamp(42px, 5vw, 76px);
+  max-width: 1140px;
+  padding-block: var(--chapter);
   border-top: 1px solid var(--stroke);
 }
 
-.portfolio .about-row {
+.portfolio .about h3 {
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+.portfolio .about p {
+  margin-top: 15px;
+  font-size: clamp(17px, 1.25vw, 19px);
+  line-height: 1.58;
+  text-wrap: pretty;
+  hyphens: manual;
+  overflow-wrap: anywhere;
+}
+
+.portfolio .about-intro,
+.portfolio .about-music {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
+  column-gap: clamp(32px, 5vw, 82px);
   align-items: center;
-  gap: clamp(28px, 6vw, 90px);
 }
 
-.portfolio .about-row p {
-  max-width: 57ch;
-  margin-top: 18px;
-  font-size: clamp(17px, 1.3vw, 20px);
+.portfolio .about-intro {
+  grid-template-columns: 1fr 1fr;
 }
 
-.portfolio .about-row figure {
-  width: min(100%, 450px);
-  margin: 0 auto;
+.portfolio .about-intro > div {
+  align-self: start;
+  padding-top: clamp(0px, 2vw, 22px);
 }
 
-.portfolio .about-row:not(.about-music) img {
+.portfolio .about-intro figcaption a:last-child { white-space: nowrap; }
+
+.portfolio .about-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 26px);
+}
+
+.portfolio .about-heading img {
+  width: clamp(82px, 9vw, 120px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.portfolio .about-intro p {
+  max-width: 36ch;
+  margin-top: 24px;
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.portfolio .about-memories {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.portfolio .about-river {
+  grid-area: 1 / 3 / 2 / -1;
+  border-radius: 16px;
+}
+
+.portfolio .about-couple {
+  grid-area: 2 / 1 / 3 / 8;
+  margin-top: -38%;
+  position: relative;
+  border: clamp(4px, .5vw, 7px) solid white;
   border-radius: 12px;
+  box-shadow: 0 8px 20px #123a3924, 0 2px 5px #123a3912;
+  transform: rotate(-3deg);
+}
+
+.portfolio .about-memories .image-attribution {
+  grid-area: 2 / 8 / 3 / -1;
+  padding-left: clamp(12px, 1.4vw, 22px);
+  text-wrap: pretty;
+}
+
+@media (max-width: 420px), (min-width: 721px) and (max-width: 1020px) {
+  .portfolio .about-memories .image-attribution {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-top: 18px;
+    padding: 0;
+  }
+}
+
+.portfolio .about .image-attribution {
+  margin-top: 9px;
+  line-height: 1.5;
 }
 
 .portfolio .about-music {
-  margin-top: clamp(35px, 6vw, 86px);
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1fr);
+  row-gap: clamp(22px, 3vw, 42px);
+  margin-block: var(--chapter);
+  align-content: center;
+}
+
+.portfolio .about-music > div:first-child { align-self: end; }
+.portfolio .about-training { align-self: start; }
+
+/* Account for the transparent padding in the original wordmark. */
+.portfolio .about-training .kinevato-wordmark {
+  display: inline-block;
+  width: 5.7em;
+  height: auto;
+  margin: -.33em -.28em;
+  vertical-align: -.24em;
 }
 
 .portfolio .about-music figure {
-  width: min(100%, 365px);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: min(100%, 390px);
+  justify-self: center;
+}
+
+.portfolio .about-music figure img {
+  border-radius: 8px;
+  box-shadow: 0 12px 28px -18px #18291f66;
 }
 
 .portfolio .about-music figcaption {
   display: block;
+  margin-top: 15px;
+  line-height: 1.48;
+}
+
+.portfolio .about-tech {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at center, #115855, #073e40 66%, #062f33);
+  color: #fff;
+  text-align: center;
+  padding: clamp(32px, 4.5vw, 64px) clamp(18px, 4vw, 64px);
+}
+
+.portfolio .about-tech::before,
+.portfolio .about-tech::after {
+  content: "";
+  position: absolute;
+  inset: 17% -14%;
+  border: 1px solid #afe7d52e;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.portfolio .about-tech::after {
+  transform: rotate(-24deg);
+  border-color: #afe7d51a;
+}
+
+.portfolio .about-tech h3 { color: #ffdf75; }
+
+.portfolio .about-tech p {
+  color: #f6fcf8;
+  max-width: 68ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.portfolio .about-assistants {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px 6px;
+  width: min(100%, 436px);
+  margin: 28px auto;
+  scroll-margin-top: 164px;
+}
+
+.portfolio .about-assistants img {
+  width: min(80%, 136px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: left center;
+  border-radius: 50%;
+  margin: 0 auto 13px;
+  outline: 1px solid #f8dc8577;
+  outline-offset: 4px;
+}
+
+.portfolio .about-assistants > div + div img { object-position: right center; }
+.portfolio .about-assistants strong {
+  display: block;
+  font-size: clamp(14px, 3.6vw, 17px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.portfolio .about-assistants small {
+  grid-column: 1 / -1;
+  color: #c4dfd8;
+  font-size: 13px;
+}
+
+.portfolio .about-outdoors {
+  margin-top: var(--chapter);
+  scroll-margin-top: 28px;
+}
+
+.portfolio .walk-intro {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6%;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.portfolio .walk-intro p { margin: 0; }
+
+.portfolio .about-outdoors figcaption strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.portfolio .walk-photos {
+  display: grid;
+  grid-template-columns: 1.18fr .80fr 1.06fr;
+  grid-template-rows: repeat(2, minmax(0,1fr));
+  aspect-ratio: 1.94;
+  gap: clamp(6px, 1vw, 14px);
+}
+
+.portfolio .walk-photos img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: clamp(8px, 1vw, 14px);
+  object-fit: cover;
+}
+
+.portfolio .walk-photos img:nth-child(3) {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  object-position: center 60%;
+}
+
+.portfolio .walk-photos img:first-child { object-position: center 35%; }
+.portfolio .about .button { margin: 25px auto 0; }
+
+@media (max-width: 880px) {
+  .portfolio .about-music { grid-template-columns: minmax(0, .75fr) 1fr; }
+  .portfolio .about-music figure { grid-row: 1; align-self: center; }
+  .portfolio .about-training { grid-column: 1 / -1; }
+  .portfolio .about-training p { max-width: 70ch; }
+}
+
+@media (max-width: 720px) {
+  .portfolio .about-intro,
+  .portfolio .about-music,
+  .portfolio .walk-intro { display: block; }
+  .portfolio .about-intro > div { padding-top: 0; }
+  .portfolio .about-intro p { margin-top: 18px; }
+  .portfolio .about-intro figure { margin-top: 22px; }
+  .portfolio .about-music figure { margin: 24px auto 38px; width: min(88%, 352px); }
+  .portfolio .about-tech { border-radius: 16px; }
+  .portfolio .about-tech p { text-align: left; text-wrap: pretty; }
+  .portfolio .about-tech::before,
+  .portfolio .about-tech::after { inset: 32% -34%; }
+  .portfolio .walk-intro p { margin-top: 15px; }
+  .portfolio .walk-photos {
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-rows: repeat(3, minmax(0,1fr));
+    aspect-ratio: .78;
+  }
+  .portfolio .walk-photos img:nth-child(3) { grid-column: 2; }
+  .portfolio .walk-photos img:first-child { object-position: 78% center; }
+  .portfolio .about .button { margin-inline: 0; }
 }
 
 .portfolio .photo-note {
@@ -2245,10 +2601,6 @@ html[lang=en] .portfolio.thanks h1 {
   display: inline;
   margin-left: 2px;
   vertical-align: middle;
-}
-
-.portfolio .about .button {
-  margin-top: 22px;
 }
 
 .portfolio .image-attribution {
@@ -2279,9 +2631,6 @@ html[lang=en] .portfolio.thanks h1 {
   width: 180px;
 }
 
-@media (max-width: 720px) {
-  .portfolio .about-row { grid-template-columns: 1fr; }
-}
 
 .portfolio .check-form input.trap {
   min-height: 0;
