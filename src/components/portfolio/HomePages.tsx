@@ -10,7 +10,7 @@ import { Exhibit, BodyProcess, Farm } from "./Gallery";
 import { InquiryButton } from "./Inquiries";
 import PortfolioFrame from "./PortfolioFrame";
 import { portfolioHref, type Language } from "./routes";
-import { productHref, products } from "./products";
+import { kinevato, productHref, products } from "./products";
 import { inquiryTopics, services } from "./services";
 import { CheckDetails, CheckSection } from "./WebsiteCheck";
 import { HomeSchema, BreadcrumbSchema, FaqSchema, fitnessFaq } from "./seo";
@@ -228,13 +228,15 @@ function About({ lang }: { lang: Language }) {
             : "Mit 16 kam das Fitnessstudio dazu. Seitdem gehören Krafttraining und Cardio zu meinem Leben. Wenn ich jetzt behaupten würde, ich hätte all die Jahre durchgehend trainiert, müsste ich allerdings ein bisschen schummeln. Manchmal waren es ein paar Wochen Pause, manchmal auch ein paar Monate. Aber ich habe immer wieder angefangen."}</p>
           <p>
             {en ? "I’m building " : "Genau diesen Wiedereinstieg möchte ich mit\u00a0"}
-            <Image
-              className="kinevato-wordmark"
-              src={imageRoot + "kinevato-logo.webp"}
-              alt="Kinevato"
-              width={logos["kinevato-logo.webp"][0]}
-              height={logos["kinevato-logo.webp"][1]}
-            />
+            <a className="kinevato-link" href={productHref(kinevato, lang)} rel="noreferrer">
+              <Image
+                className="kinevato-wordmark"
+                src={imageRoot + kinevato.logo}
+                alt={kinevato.name}
+                width={logos[kinevato.logo][0]}
+                height={logos[kinevato.logo][1]}
+              />
+            </a>
             {en ? " to make it easier for other people to get back into exercise, too." : " auch anderen leichter machen."}
           </p>
         </div>

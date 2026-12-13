@@ -80,16 +80,31 @@ test("the About link opens the section and keeps it visible in both languages", 
   await expect(heading).toBeInViewport();
 });
 
-test("the training paragraph uses the Kinevato wordmark once in each language", async ({ page }) => {
+test("the inline Kinevato logo opens the matching language by mouse and keyboard", async ({ page }) => {
   for (const en of [false, true]) {
     await page.goto(en ? "/en/#ueber-mich" : "/#ueber-mich");
     const sentence = page.locator("#ueber-mich .about-training p:last-child");
-    const wordmark = sentence.getByRole("img", { name: "Kinevato", exact: true });
+    const target = en ? "https://kinevato.com/en/index.html" : "https://kinevato.com/";
+    const link = sentence.getByRole("link", { name: "Kinevato", exact: true });
+    await expect(link).toHaveAttribute("href", target);
+    await expect(link).toHaveAttribute("rel", "noreferrer");
+    await expect(page.locator(`#produkte a[href="${target}"]`)).toHaveCount(1);
+    const wordmark = link.getByRole("img", { name: "Kinevato", exact: true });
     await wordmark.scrollIntoViewIfNeeded();
     await expect(wordmark).toHaveAttribute("src", "/images/portfolio/kinevato-logo.webp");
     await expect(wordmark).toHaveCSS("display", "inline-block");
     await expect(sentence).not.toContainText("Kinevato");
     await expect(sentence).toContainText(en ? "to make it easier" : "auch anderen leichter machen.");
+    // Keep the navigation test offline.
+    await page.route(target, (route) => route.fulfill({ contentType: "text/html", body: "<title>Kinevato</title>" }));
+    if (en) {
+      await link.focus();
+      await expect(link).toBeFocused();
+      await link.press("Enter");
+    } else {
+      await wordmark.click();
+    }
+    await expect(page).toHaveURL(target);
   }
 });
 

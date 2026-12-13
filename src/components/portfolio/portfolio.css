@@ -2401,12 +2401,23 @@ html[lang=en] .portfolio.thanks h1 {
 .portfolio .about-training { align-self: start; }
 
 /* Account for the transparent padding in the original wordmark. */
-.portfolio .about-training .kinevato-wordmark {
+.portfolio .kinevato-link {
   display: inline-block;
   width: 5.7em;
-  height: auto;
   margin: -.33em -.28em;
   vertical-align: -.24em;
+  line-height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.portfolio .kinevato-wordmark {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.portfolio .kinevato-link:hover {
+  background-color: #dcefe8;
 }
 
 .portfolio .about-music figure {

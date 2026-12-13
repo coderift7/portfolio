@@ -1,5 +1,14 @@
 import type { Language } from "./routes";
 
+export const kinevato = {
+  name: "Kinevato",
+  domain: "kinevato.com",
+  instagram: "kinevato",
+  logo: "kinevato-logo.webp",
+  de: "Die Produktvorschau zeigt, wie die Trainings-App aussehen wird, die ich gerade entwickle.",
+  en: "Explore a preview of the workout app I’m developing.",
+} as const;
+
 export const products = [
   {
     name: "Trainerfinden",
@@ -9,14 +18,7 @@ export const products = [
     de: "Finden Sie einen passenden Trainer in Ihrer Nähe oder für Online-Coaching.",
     en: "Find a personal trainer near you or a coach to work with online.",
   },
-  {
-    name: "Kinevato",
-    domain: "kinevato.com",
-    instagram: "kinevato",
-    logo: "kinevato-logo.webp",
-    de: "Die Produktvorschau zeigt, wie die Trainings-App aussehen wird, die ich gerade entwickle.",
-    en: "Explore a preview of the workout app I’m developing.",
-  },
+  kinevato,
   {
     name: "Gymatlas",
     domain: "gymatlas.de",
