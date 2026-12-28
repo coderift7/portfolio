@@ -272,6 +272,15 @@ test("the enquiry names only what the visitor entered", async ({ page }) => {
   await page.locator("#name").focus();
   await expect(page.locator("#name")).toBeInViewport();
   await expect(page.locator(".held")).toHaveCSS("opacity", "1");
+  // The same when the field is already at the edge of the screen and the browser would not scroll at all.
+  await page.evaluate(() => {
+    const field = document.querySelector<HTMLInputElement>("#name")!;
+    field.blur();
+    scrollBy({ top: field.getBoundingClientRect().top - 90, behavior: "instant" });
+  });
+  await expect(page.locator(".held")).not.toHaveCSS("opacity", "1");
+  await page.evaluate(() => document.querySelector<HTMLInputElement>("#name")!.focus({ preventScroll: true }));
+  await expect(page.locator(".held")).toHaveCSS("opacity", "1");
   // Confirming the trade that is already selected counts as a choice.
   await page.locator("#branchen").getByText("Café", { exact: true }).click();
   await page.getByRole("button", { name: "Angebot anfragen" }).click();

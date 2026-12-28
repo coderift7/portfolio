@@ -83,14 +83,15 @@ export default function Stage() {
       const need = Math.max(0, HEAD + hero.offsetHeight - innerHeight);
       const u = smooth(clamp((scrolled - need) / (first * 0.75)));
       const steps = dt * 60;
+      // Real time, not frames: on a slow device the object must not take forever to settle.
+      const settle = Math.min(1, elapsed) * 60;
       // The object sways after loading and comes to rest within five seconds. After that it only reacts.
       const sway = calm || !scene.current ? 0 : 1 - smooth(clamp((now - born - 2800) / 1600));
       turn += speed * steps;
-      speed *= 0.93 ** steps;
+      speed *= 0.93 ** settle;
       if (Math.abs(speed) < 0.0005) speed = 0;
       const turning = !calm && !held && !speed && Math.abs(Math.sin(turn)) > 0.002;
-      // Real time, not frames: on a slow device the way back must not take forever.
-      if (turning) turn -= Math.sin(turn) * (1 - 0.988 ** (Math.min(0.25, elapsed) * 60));
+      if (turning) turn -= Math.sin(turn) * (1 - 0.988 ** settle);
 
       // The form fades before the object would run into it, then the scenes take turns on the same spot.
       const away = clamp((scrolled - need - first * 0.12) / (first * 0.36));
@@ -123,7 +124,7 @@ export default function Stage() {
 
       const drift = calm ? 0 : clamp((scrolled - first) / (SCENES * length)) * 0.5;
       const more = scene.current?.render({
-        dt, x: x0 / canvasEl.clientWidth, y: y0 / canvasEl.clientHeight, w: w0, pitch: 0.1,
+        dt: calm ? dt : Math.min(0.2, elapsed || 0.016), x: x0 / canvasEl.clientWidth, y: y0 / canvasEl.clientHeight, w: w0, pitch: 0.1,
         spin: -0.3 + drift + (u + spun) * (calm ? 0 : Math.PI * 2) + turn, still: calm, sway,
       });
       if (more || speed || turning) ask();
@@ -192,6 +193,14 @@ export default function Stage() {
     addEventListener("scroll", ask, { passive: true, signal });
     // Keyboard and screen reader users reach a control: bring its scene onto the stage.
     stageEl.addEventListener("focusin", (event) => {
+      if (hero.contains(event.target as Node)) {
+        // Browsers scroll only as far as needed, which can leave the form faded out. Show it fully.
+        requestAnimationFrame(() => {
+          const top = stageEl.getBoundingClientRect().top, need = Math.max(0, HEAD + hero.offsetHeight - innerHeight);
+          if (!closed && -top > need + track().first * 0.12) scrollTo({ top: scrollY + top + need, behavior: "instant" });
+        });
+        return;
+      }
       const i = scenes.findIndex((el) => el.contains(event.target as Node));
       if (i < 0 || scenes[i].classList.contains("an")) return;
       const { length, first } = track();
