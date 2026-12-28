@@ -83,7 +83,8 @@ jobs:
           echo "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H 65.108.211.21 >> ~/.ssh/known_hosts 2>/dev/null
-          rsync -avz --delete \
+          # Preserve the separately published game outside the Next.js export.
+          rsync -avz --delete --exclude='/*-island-*/' \
             -e "ssh -i ~/.ssh/deploy_key" \
             out/ michael@65.108.211.21:/var/www/hoeger.dev/
           rm ~/.ssh/deploy_key
