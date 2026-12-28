@@ -33,10 +33,7 @@ export function PortfolioControls({ lang, route }: { lang: Language; route: Port
         trigger.current?.focus();
       }
     }}>
-      <a className="brand" href={home}>
-        <span lang="de" className="identity"><Logo /></span>
-        <span className="sr-only">{en ? "Home" : "Startseite"}</span>
-      </a>
+      <Logo home={home} en={en} />
       <button ref={trigger} type="button" className="menu" aria-label={en ? "Menu" : "Menü"} aria-expanded={open} aria-controls="portfolio-nav" onClick={() => setOpen(!open)}>
         <span>{en ? "Menu" : "Menü"}</span><Menu aria-hidden="true" />
       </button>

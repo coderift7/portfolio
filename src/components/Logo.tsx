@@ -1,57 +1,48 @@
-export function LogoIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 48 48"
-      className={className}
-      style={style}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0D9488" />
-          <stop offset="100%" stopColor="#0891B2" />
-        </linearGradient>
-      </defs>
-      <polygon
-        points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5"
-        fill="none"
-        stroke="url(#logo-grad)"
-        strokeWidth="1.5"
-      />
-      <line x1="24" y1="3" x2="24" y2="21" stroke="#0D9488" strokeWidth="1" opacity="0.45" />
-      <line x1="42" y1="13.5" x2="26.6" y2="22.2" stroke="#0D9488" strokeWidth="1" opacity="0.45" />
-      <line x1="42" y1="34.5" x2="26.6" y2="25.8" stroke="#0891B2" strokeWidth="1" opacity="0.45" />
-      <line x1="24" y1="45" x2="24" y2="27" stroke="#0891B2" strokeWidth="1" opacity="0.45" />
-      <line x1="6" y1="34.5" x2="21.4" y2="25.8" stroke="#0891B2" strokeWidth="1" opacity="0.45" />
-      <line x1="6" y1="13.5" x2="21.4" y2="22.2" stroke="#0D9488" strokeWidth="1" opacity="0.45" />
-      <circle cx="24" cy="24" r="3" fill="url(#logo-grad)" />
-      <circle cx="24" cy="3" r="2.2" fill="#0D9488" />
-      <circle cx="42" cy="13.5" r="2.2" fill="#0D9488" />
-      <circle cx="42" cy="34.5" r="2.2" fill="#0891B2" />
-      <circle cx="24" cy="45" r="2.2" fill="#0891B2" />
-      <circle cx="6" cy="34.5" r="2.2" fill="#0891B2" />
-      <circle cx="6" cy="13.5" r="2.2" fill="#0D9488" />
-    </svg>
-  );
-}
+"use client";
 
-export default function Logo({ className, iconRotation = 0 }: { className?: string; iconRotation?: number }) {
+import Image from "next/image";
+import Link from "next/link";
+import { Pause, Play } from "lucide-react";
+import { useState } from "react";
+
+const still = "/images/hoeger-sechseck.png";
+const animation = "/images/hoeger-sechseck.gif";
+
+export default function Logo({ home = "/", en = false }: { home?: string; en?: boolean }) {
+  const [paused, setPaused] = useState(false);
+  const control = paused
+    ? (en ? "Play logo animation" : "Logoanimation starten")
+    : (en ? "Stop logo animation" : "Logoanimation anhalten");
+  const Icon = paused ? Play : Pause;
+
   return (
-    <div className={`flex items-center gap-3 ${className ?? ""}`}>
-      <LogoIcon
-        className="h-10 w-10 shrink-0"
-        style={{ transform: `rotate(${iconRotation}deg)`, transition: 'transform 0.1s linear' }}
-      />
-      <div className="flex flex-col">
-        <div className="flex items-baseline gap-1 text-xl leading-tight tracking-tight">
-          <span className="font-light text-neutral-700 dark:font-normal dark:text-white">Michael</span>
-          <span className="font-extrabold text-gradient-brand">Höger</span>
+    <div className="brand identity group relative flex items-center">
+      <Link href={home} className="flex items-center gap-3">
+        <picture className="block h-10 w-10 shrink-0">
+          <source media="(prefers-reduced-motion: reduce)" srcSet={still} />
+          <Image src={paused ? still : animation} width={40} height={40}
+            unoptimized loading="eager" className="rounded-full" alt="" />
+        </picture>
+        <div lang="de" className="flex flex-col">
+          <div className="flex items-baseline gap-1 text-xl leading-tight tracking-tight">
+            <span className="font-light text-neutral-700 dark:font-normal dark:text-white">Michael</span>
+            <span className="font-extrabold text-gradient-brand">Höger</span>
+          </div>
+          <div className="text-[9px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
+            IT-Beratung &amp; Webdesign
+          </div>
         </div>
-        <div className="text-[9px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">
-          IT-Beratung &amp; Webdesign
-        </div>
-      </div>
+        <span className="sr-only">{en ? "Home" : "Startseite"}</span>
+      </Link>
+      <button
+        type="button" title={control} aria-label={control}
+        onClick={() => setPaused(!paused)}
+        className="absolute left-6 -bottom-2 grid size-8 cursor-pointer place-items-center rounded-full motion-reduce:hidden [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+      >
+        <span className="grid size-4 place-items-center rounded-full bg-slate-950 text-white ring-1 ring-white">
+          <Icon aria-hidden="true" size={10} fill="currentColor" />
+        </span>
+      </button>
     </div>
   );
 }

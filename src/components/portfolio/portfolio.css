@@ -136,18 +136,6 @@
   font-family: var(--font-inter),Arial,sans-serif;
 }
 
-.portfolio .identity>div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.portfolio .brand svg {
-  height: 40px;
-  width: 40px;
-  transition: transform .1s linear;
-}
-
 .portfolio .brand .items-baseline {
   display: flex;
   align-items: baseline;
