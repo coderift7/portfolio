@@ -9,17 +9,16 @@ test.beforeEach(async ({ page }) => {
 });
 
 // All routes that must load without errors
-const routes = ['/', '/datenschutz/', '/impressum/'];
+const routes = ['/', '/en/', '/ueber-mich/', '/datenschutz/', '/impressum/'];
 
 // Anchor sections on the homepage
 const sections = ['leistungen', 'projekte', 'ueber-mich', 'kontakt'];
 
 // All images expected on homepage with their src patterns
-const expectedImages = [
+const expectedImages: { path: string; description: string; page?: string }[] = [
   { path: "michael-hero.webp", description: "Hero portrait" },
-  { path: "body-process-", description: "Body Process mockup" },
   { path: "schaeferhof-desktop.webp", description: "Schäferhof mockup" },
-  { path: "limburg-lahn.jpg", description: "Limburg from the Old Lahn Bridge" },
+  { path: "limburg-lahn.jpg", description: "Limburg from the Old Lahn Bridge", page: "/ueber-mich/" },
 ];
 
 // ── Page load ────────────────────────────────────────────────
@@ -81,7 +80,7 @@ test('footer contains legal links', async ({ page }) => {
 
 for (const img of expectedImages) {
   test(`image loaded: ${img.description}`, async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto(img.page ?? '/', { waitUntil: 'networkidle' });
     const imgEl = page.locator(`img[src*="${img.path}"]:visible`).first();
     await expect(imgEl).toBeAttached();
 
@@ -96,17 +95,22 @@ for (const img of expectedImages) {
 // ── Mobile: Hero portrait visible ────────────────────────────
 // This is the exact bug from 03.04.2026 — hero was hidden on mobile
 
-test('hero portrait is visible on mobile', async ({ page, browserName }) => {
+test('hero example and portrait are visible on mobile', async ({ page, browserName }) => {
   test.skip(browserName === 'chromium' && test.info().project.name === 'desktop-chrome', 'mobile-only test');
   test.skip(browserName === 'webkit' && test.info().project.name === 'desktop-safari', 'mobile-only test');
 
   await page.goto('/', { waitUntil: 'networkidle' });
-  const heroImg = page.locator('img[src*="michael-hero"]').first();
-  await expect(heroImg).toBeVisible();
+  // The new hero shows an example page instead of the portrait: flat at first, in 3D where possible.
+  const example = page.locator('.ding');
+  await expect(example).toBeVisible();
+  const box = (await example.boundingBox())!;
+  expect(box.y).toBeGreaterThan(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+  await expect(page.locator('img[src*="michael-hero"]').first()).toBeVisible();
 });
 
 test("the Body Process stage shows the intended screenshot on each viewport", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fuer-fitness/");
   const stage = page.locator(".stage");
   const isMobile = (page.viewportSize()?.width ?? 0) <= 720;
   await expect(stage.locator('img[src*="body-process-start.webp"]')).toBeVisible({ visible: isMobile });
@@ -116,7 +120,7 @@ test("the Body Process stage shows the intended screenshot on each viewport", as
 test("customer work and both safely linked demos are still available", async ({ page }) => {
   await page.goto("/");
   const section = page.locator("#projekte");
-  await expect(section.locator("h3")).toHaveText(["HEBELWERK – Personal Trainer", "Café Morgenlicht"]);
+  await expect(section.locator("h3")).toHaveText(["Auf’m Schäferhof", "HEBELWERK – Personal Trainer", "Café Morgenlicht"]);
   const demoLinks = section.getByRole("link", { name: /^Demo öffnen / });
   await expect(demoLinks).toHaveCount(2);
   for (const link of await demoLinks.all()) {
@@ -128,7 +132,6 @@ test("customer work and both safely linked demos are still available", async ({ 
   await expect(section.getByRole("link", { name: /HEBELWERK/ })).toHaveAttribute("href", "/demo/hantel/");
   await expect(section.getByRole("link", { name: /Café Morgenlicht/ })).toHaveAttribute("href", "/demo/cafe/");
   const clientLinks = [
-    [page.locator("#beispiel"), "https://body-process.de/"],
     [page.locator(".hof"), "https://aufmschaeferhof.de"],
   ] as const;
   for (const [area, url] of clientLinks) {
@@ -139,10 +142,10 @@ test("customer work and both safely linked demos are still available", async ({ 
   }
 });
 
-test("Body Process live link can receive keyboard focus with a visible ring", async ({ page }) => {
+test("Schäferhof live link can receive keyboard focus with a visible ring", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
-  const link = page.locator("#beispiel").getByRole("link", { name: "Body Process live ansehen" });
+  const link = page.locator(".hof").getByRole("link", { name: "Auf’m Schäferhof live ansehen" });
   await link.focus();
   await expect(link).toBeFocused();
   expect(await link.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe("none");
@@ -151,8 +154,8 @@ test("Body Process live link can receive keyboard focus with a visible ring", as
 // ── Contact form ─────────────────────────────────────────────
 
 test("contact form has required fields, validates and can be closed", async ({ page }) => {
-  await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Anfrageformular öffnen" });
+  await page.goto("/ueber-mich/");
+  const trigger = page.getByRole("button", { name: "Kontakt aufnehmen" });
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Projekt besprechen" });
   for (const field of ["contact-name", "contact-email", "contact-subject", "contact-message"]) {

@@ -11,8 +11,6 @@ const galleryImages = {
   mobile: ["/images/portfolio/body-process-start.webp", 390, 844, "Body Process auf dem Handy, Justin Scheu-Doms", "Justin Scheu-Doms on the Body Process mobile site"],
   training: ["/images/portfolio/body-process-training.webp", 390, 844, "Mobilansicht der Trainingsauswahl vor Ort", "Mobile view of in-person training options"],
   contact: ["/images/portfolio/body-process-contact.webp", 648, 1724, "Leeres Body-Process-Kontaktformular in der Handyansicht", "Blank Body Process contact form on mobile"],
-  farm: ["/images/schaeferhof-desktop.webp", 1280, 800, "Auf’m Schäferhof – Schafe auf der Weide", "Auf’m Schäferhof – sheep in a pasture"],
-  farmMobile: ["/images/schaeferhof-mobile.webp", 390, 844, "Auf’m Schäferhof auf einem Handy", "Auf’m Schäferhof on a mobile phone"],
 } as const;
 
 type View = keyof typeof galleryImages;
@@ -54,7 +52,6 @@ export function GalleryProvider({ children, lang }: { children: ReactNode; lang:
   const dialog = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<View | null>(null);
   const en = lang === "en";
-  const farm = view === "farm" || view === "farmMobile";
 
   function open(nextView: View) {
     setView(nextView);
@@ -68,13 +65,11 @@ export function GalleryProvider({ children, lang }: { children: ReactNode; lang:
         <button type="button" className="close" aria-label={en ? "Close gallery" : "Galerie schließen"} onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button>
         {view && (
           <>
-            {!farm && (
-              <div className="views" role="group" aria-label={en ? "Gallery views" : "Galerieansichten"}>
-                {galleryTabs.map(([key, de, english]) => (
-                  <button type="button" key={key} aria-pressed={view === key} onClick={() => setView(key)}>{en ? english : de}</button>
-                ))}
-              </div>
-            )}
+            <div className="views" role="group" aria-label={en ? "Gallery views" : "Galerieansichten"}>
+              {galleryTabs.map(([key, de, english]) => (
+                <button type="button" key={key} aria-pressed={view === key} onClick={() => setView(key)}>{en ? english : de}</button>
+              ))}
+            </div>
             {view === "contact" && <p id="caption">{en ? "Project screenshot · View only" : "Arbeitsprobe · Abbildung ohne Funktion"}</p>}
             <div className="picture" tabIndex={view === "contact" ? 0 : undefined} role={view === "contact" ? "region" : undefined} aria-labelledby={view === "contact" ? "caption" : undefined}>
               <GalleryImage view={view} lang={lang} eager />
@@ -165,24 +160,6 @@ export function BodyProcess({ lang, fitness }: { lang: Language; fitness: boolea
         <GalleryButton className="shot" view={story.view} label={en ? "Enlarge selected mobile view" : "Gewählte Handyansicht vergrößern"}>
           <GalleryImage lang={lang} view={story.view} /><Maximize aria-hidden="true" />
         </GalleryButton>
-      </div>
-    </section>
-  );
-}
-
-export function Farm({ lang }: { lang: Language }) {
-  const en = lang === "en";
-  return (
-    <section className="wrap after hof" aria-labelledby="farm-heading">
-      <GalleryButton view="farm" label={en ? "Enlarge the Auf’m Schäferhof website" : "Auf’m Schäferhof vergrößern"}>
-        <GalleryImage view="farm" lang={lang} /><Maximize aria-hidden="true" />
-      </GalleryButton>
-      <div>
-        <p className="kicker">Auf’m Schäferhof</p>
-        <h2 id="farm-heading">{en ? "A visit to the farm." : "Ein Besuch auf dem Hof."}</h2>
-        <p>{en ? "Visitors can browse stories about life on the farm and get in touch with the owners." : "Wer den Hof kennenlernen möchte, kann durch Hofgeschichten blättern und direkt Kontakt aufnehmen."}</p>
-        <GalleryButton view="farmMobile" className="link">{en ? "Open mobile view" : "Handyansicht öffnen"} <ArrowUpRight aria-hidden="true" size={18} /></GalleryButton>
-        <a className="link" href="https://aufmschaeferhof.de" target="_blank" rel="noopener noreferrer">{en ? "Visit Auf’m Schäferhof" : "Auf’m Schäferhof live ansehen"}<ArrowUpRight aria-hidden="true" size={16} /></a>
       </div>
     </section>
   );

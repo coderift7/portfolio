@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { declineConsent, installApiMocks, installNetworkGate } from "./helpers/network-gate";
 
-const paths = ["/", "/fuer-fitness/", "/website-check/", "/website-check/danke/"] as const;
+const paths = ["/", "/ueber-mich/", "/fuer-fitness/", "/website-check/", "/website-check/danke/"] as const;
 const englishPath = (path: string) => "/en" + path;
 
 test.beforeEach(async ({ context }) => {
@@ -42,21 +42,18 @@ test("the English homepage separates the product links from their social account
     await expect(products.locator(`a[href="https://${site}/en/index.html"]`)).toBeVisible();
     await expect(products.getByRole("link", { name: "Instagram @" + profile })).toHaveAttribute("href", `https://www.instagram.com/${profile}/`);
   }
-  await expect(page.locator(".hero img[src*='limburg-lahn']")).toHaveCount(0);
+  await page.goto("/en/ueber-mich/");
   const about = page.locator("#ueber-mich");
   await expect(about.getByRole("img", { name: /from the Old Lahn Bridge/ })).toHaveCount(1);
   await expect(about.getByRole("link", { name: "CC BY-SA 3.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/3.0/");
 });
 
-test("the About link opens the section and keeps it visible in both languages", async ({ page }) => {
-  await page.goto("/#ueber-mich");
+test("the About page tells the whole story in both languages", async ({ page }) => {
+  await page.goto("/ueber-mich/");
   const heading = page.locator("#about-heading");
   const intro = page.locator("#ueber-mich");
   const portrait = intro.getByRole("img", { name: "Michael Höger", exact: true });
-  await expect(portrait).toHaveAttribute("src", await page.locator(".person .headshot").getAttribute("src") ?? "");
   const size = await portrait.boundingBox();
-  const heroSize = await page.locator(".person .headshot").boundingBox();
-  expect(size!.width).toBeGreaterThan(heroSize!.width);
   expect(size!.width).toBeCloseTo(size!.height, 0);
   await expect(heading).toBeInViewport();
   await expect(intro).toContainText("Hallo, ich bin Michael und habe im Jahre 1974 in Koblenz das Licht der Welt erblickt.");
@@ -66,9 +63,9 @@ test("the About link opens the section and keeps it visible in both languages", 
   await expect(intro).toContainText("Q und Doc");
   await expect(intro).toContainText("im Nebengewerbe");
   const english = page.getByRole("link", { name: "English", exact: true });
-  await expect(english).toHaveAttribute("href", "/en/#ueber-mich");
+  await expect(english).toHaveAttribute("href", "/en/ueber-mich/");
   await english.click();
-  await expect(page).toHaveURL("/en/#ueber-mich");
+  await expect(page).toHaveURL("/en/ueber-mich/");
   await expect(heading).toBeInViewport();
   await expect(intro).toContainText("Koblenz, Germany, in 1974");
   await expect(intro).toContainText("with my wife, Lina.");
@@ -82,13 +79,12 @@ test("the About link opens the section and keeps it visible in both languages", 
 
 test("the inline Kinevato logo opens the matching language by mouse and keyboard", async ({ page }) => {
   for (const en of [false, true]) {
-    await page.goto(en ? "/en/#ueber-mich" : "/#ueber-mich");
+    await page.goto(en ? "/en/ueber-mich/" : "/ueber-mich/");
     const sentence = page.locator("#ueber-mich .about-training p:last-child");
     const target = en ? "https://kinevato.com/en/index.html" : "https://kinevato.com/";
     const link = sentence.getByRole("link", { name: "Kinevato", exact: true });
     await expect(link).toHaveAttribute("href", target);
     await expect(link).toHaveAttribute("rel", "noreferrer");
-    await expect(page.locator(`#produkte a[href="${target}"]`)).toHaveCount(1);
     const wordmark = link.getByRole("img", { name: "Kinevato", exact: true });
     await wordmark.scrollIntoViewIfNeeded();
     await expect(wordmark).toHaveAttribute("src", "/images/portfolio/kinevato-logo.webp");
@@ -110,7 +106,7 @@ test("the inline Kinevato logo opens the matching language by mouse and keyboard
 
 test("the assistant portraits follow the Star Trek story in both languages", async ({ page }) => {
   for (const en of [false, true]) {
-    await page.goto(en ? "/en/#q-und-doc" : "/#q-und-doc");
+    await page.goto(en ? "/en/ueber-mich/#q-und-doc" : "/ueber-mich/#q-und-doc");
     const pair = page.locator("#q-und-doc");
     await expect(pair.locator("strong")).toHaveText(en ? ["Codex aka Q", "Claude Code aka Doc"] : ["Codex alias Q", "Claude Code alias Doc"]);
     await expect(pair.locator("small")).toContainText(en ? "AI-generated" : "KI-generierte");
@@ -126,7 +122,7 @@ test("the assistant portraits follow the Star Trek story in both languages", asy
 
 test("the walk collage follows the personal story with provenance in both languages", async ({ page }) => {
   for (const en of [false, true]) {
-    await page.goto(en ? "/en/#lieblingsorte" : "/#lieblingsorte");
+    await page.goto(en ? "/en/ueber-mich/#lieblingsorte" : "/ueber-mich/#lieblingsorte");
     const walks = page.locator("#lieblingsorte");
     await expect(walks.locator("p")).toContainText(en ? "banks of the Lahn in Balduinstein." : "Am liebsten gehe ich in Balduinstein am Ufer der Lahn entlang.");
     const photos = walks.getByRole("img");
@@ -141,7 +137,7 @@ test("the walk collage follows the personal story with provenance in both langua
 
 test("the family postcard links to the original scan in both languages", async ({ page }) => {
   for (const en of [false, true]) {
-    await page.goto(en ? "/en/" : "/");
+    await page.goto(en ? "/en/ueber-mich/" : "/ueber-mich/");
     const music = page.locator("#ueber-mich .about-music");
     await expect(music).toContainText("Musikverein Polch");
     await expect(music).toContainText(en ? "circa 1910" : "um 1910");
@@ -158,7 +154,7 @@ test("the family postcard links to the original scan in both languages", async (
 });
 
 test("the gallery opens on the viewport’s visible screenshot", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fuer-fitness/");
   await page.getByRole("button", { name: "Body Process vergrößern" }).click();
   const gallery = page.getByRole("dialog", { name: "Arbeitsprobe vergrößert" });
   const mobile = page.viewportSize()!.width <= 720;
@@ -168,7 +164,7 @@ test("the gallery opens on the viewport’s visible screenshot", async ({ page }
 });
 
 test("new pages and the legacy header leave fixed pricing out of navigation", async ({ page }) => {
-  for (const route of ["/", "/en/", "/fuer-fitness/", "/en/fuer-fitness/", "/website-check/", "/en/website-check/", "/website-check/danke/", "/en/website-check/danke/"]) {
+  for (const route of ["/", "/en/", "/ueber-mich/", "/en/ueber-mich/", "/fuer-fitness/", "/en/fuer-fitness/", "/website-check/", "/en/website-check/", "/website-check/danke/", "/en/website-check/danke/"]) {
     await page.goto(route);
     await expect(page.locator('a[href="/preise/"]')).toHaveCount(0);
   }
@@ -186,7 +182,7 @@ test("legacy skip links point to the main landmark", async ({ page }) => {
 });
 
 test("the contact screenshot is view-only and closing the gallery restores focus", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/fuer-fitness/");
   await page.getByRole("button", { name: "Erstgespräch anfragen", exact: true }).click();
   const opener = page.getByRole("button", { name: "Gewählte Handyansicht vergrößern" });
   await opener.focus();
@@ -273,7 +269,7 @@ test("the English home and enquiry dialog pass automated accessibility checks", 
     expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([]);
   };
   await audit();
-  await page.getByRole("button", { name: "Open the enquiry form" }).click();
+  await page.getByRole("button", { name: "Write to me" }).click();
   await audit();
 });
 
@@ -324,7 +320,8 @@ test("paired previews show both current devices and link to the right demo", asy
         const image = screens.nth(i);
         await expect(image).toBeVisible();
         await expect(image).toHaveAttribute("src", new RegExp(`/${asset}-${view}[.][^/]+[.]webp$`));
-        await image.evaluate((img: HTMLImageElement) => img.decode());
+        // WebKit aborts decode() while a lazy image is still picking its source, so try again.
+        await expect(() => image.evaluate((img: HTMLImageElement) => img.decode())).toPass({ timeout: 10_000 });
       }
       const [laptop, phone] = await screens.evaluateAll((images) => images.map((img) => {
         const { left, right, width, height } = img.getBoundingClientRect();

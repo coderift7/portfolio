@@ -2278,7 +2278,7 @@ html[lang=en] .portfolio.thanks h1 {
   border-top: 1px solid var(--stroke);
 }
 
-.portfolio .about h3 {
+.portfolio .about h2 {
   font-size: clamp(30px, 3vw, 43px);
   line-height: 1.08;
   letter-spacing: -.04em;
@@ -2454,7 +2454,7 @@ html[lang=en] .portfolio.thanks h1 {
   border-color: #afe7d51a;
 }
 
-.portfolio .about-tech h3 { color: #ffdf75; }
+.portfolio .about-tech h2 { color: #ffdf75; }
 
 .portfolio .about-tech p {
   color: #f6fcf8;

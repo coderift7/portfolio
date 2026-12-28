@@ -7,6 +7,9 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://hoeger.dev/ueber-mich/</loc>
+  </url>
+  <url>
     <loc>https://hoeger.dev/app-entwicklung/</loc>
   </url>
   <url>
@@ -107,6 +110,9 @@
   </url>
   <url>
     <loc>https://hoeger.dev/en/</loc>
+  </url>
+  <url>
+    <loc>https://hoeger.dev/en/ueber-mich/</loc>
   </url>
   <url>
     <loc>https://hoeger.dev/en/fuer-fitness/</loc>

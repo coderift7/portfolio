@@ -6,21 +6,24 @@ import { siteConfig } from "@/config/site";
 import { inquiryTopics, type InquiryTopic } from "./services";
 import type { Language } from "./routes";
 
-const InquiryContext = createContext<((topic: InquiryTopic) => void) | null>(null);
+const InquiryContext = createContext<((topic: InquiryTopic, prefill?: string) => void) | null>(null);
 
 export function InquiryButton({
   children,
   topic = "general",
   className = "button",
+  prefill,
 }: {
   children: ReactNode;
   topic?: InquiryTopic;
   className?: string;
+  /** Suggested message, still editable by the visitor. */
+  prefill?: string;
 }) {
   const open = useContext(InquiryContext);
   const Icon = className === "button" ? ArrowRight : ArrowUpRight;
   return (
-    <button type="button" className={className} aria-haspopup="dialog" onClick={() => open?.(topic)}>
+    <button type="button" className={className} aria-haspopup="dialog" onClick={() => open?.(topic, prefill)}>
       {children} <Icon aria-hidden="true" size={20} />
     </button>
   );
@@ -35,10 +38,11 @@ export function InquiryProvider({ children, lang }: { children: ReactNode; lang:
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [draft, setDraft] = useState("");
   const en = lang === "en";
   const [title, prompt, hint] = inquiryTopics[topic][lang];
 
-  function open(nextTopic: InquiryTopic) {
+  function open(nextTopic: InquiryTopic, prefill = "") {
     if (busy.current) {
       setOpened(true);
       dialog.current?.showModal();
@@ -48,6 +52,7 @@ export function InquiryProvider({ children, lang }: { children: ReactNode; lang:
     setError("");
     setSubmitted(false);
     setTopic(nextTopic);
+    setDraft(prefill);
     setOpened(true);
     dialog.current?.showModal();
   }
@@ -59,9 +64,20 @@ export function InquiryProvider({ children, lang }: { children: ReactNode; lang:
     const fields = new FormData(event.currentTarget);
     const website = String(fields.get("website") ?? "").trim();
     const message = String(fields.get("message") ?? "").trim();
+    // An untouched suggestion or mere spaces satisfy "required" but tell me nothing.
+    const reject = (name: string, reason: string) => {
+      const field = event.currentTarget.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+      field.setCustomValidity(reason);
+      field.reportValidity();
+    };
+    if (!message || message === draft.trim()) {
+      return reject("message", en ? "Please add a few words about what you need." : "Bitte ergänzen Sie kurz, worum es geht.");
+    }
+    const name = String(fields.get("name") ?? "").trim();
+    if (!name) return reject("name", en ? "Please enter your name." : "Bitte geben Sie Ihren Namen ein.");
     const subject = String(fields.get("subject") ?? "").trim();
     const data = {
-      name: String(fields.get("name") ?? "").trim(),
+      name,
       email: String(fields.get("email") ?? "").trim(),
       subject: topic === "general" ? subject : [title, subject].filter(Boolean).join(" – "),
       message: website ? `${message}\n\nWebsite: ${website}` : message,
@@ -107,9 +123,9 @@ export function InquiryProvider({ children, lang }: { children: ReactNode; lang:
           <form method="post" ref={form} onSubmit={submit} aria-labelledby="inquiry-title">
             <label htmlFor="contact-message">{prompt} *</label>
             <small id="contact-hint">{hint}</small>
-            <textarea id="contact-message" name="message" rows={3} required aria-describedby="contact-hint" />
+            <textarea id="contact-message" name="message" rows={draft ? 8 : 3} defaultValue={draft} onInput={(event) => event.currentTarget.setCustomValidity("")} required aria-describedby="contact-hint" />
             <label htmlFor="contact-name">Name *</label>
-            <input id="contact-name" name="name" autoComplete="name" required />
+            <input id="contact-name" name="name" autoComplete="name" onInput={(event) => event.currentTarget.setCustomValidity("")} required />
             <label htmlFor="contact-email">{en ? "Email address for my reply" : "E-Mail-Adresse für die Antwort"} *</label>
             <input id="contact-email" name="email" autoComplete="email" type="email" required />
             {topic === "general" && (

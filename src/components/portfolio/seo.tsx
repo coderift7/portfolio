@@ -8,6 +8,10 @@ const copy = {
     de: [siteConfig.meta.title, siteConfig.meta.description],
     en: ["Michael Höger – Websites that help customers get in touch", "Web design and app development in Limburg, Germany. Explore client projects and discuss your website, social media posts or short videos with Michael Höger."],
   },
+  story: {
+    de: ["Über mich", "Vom Kochlöffel-Schlagzeug zu Websites und Apps: Michael Höger aus Limburg an der Lahn erzählt von Musik, Training, Technik und seinen Lieblingsorten am Wasser."],
+    en: ["About me", "From a wooden-spoon drum kit to websites and apps: Michael Höger from Limburg, Germany, on music, training, technology and his favourite places by the water."],
+  },
   fitness: {
     de: ["Website-Check für Personal Trainer", "Kostenloser Website-Check für Personal Trainer: Sie erfahren, wie schnell Ihre Website lädt, wie sie auf dem Handy wirkt und ob Google sie richtig einordnen kann. Report per E-Mail."],
     en: ["Web design and website checks for personal trainers", "See how Body Process helps clients find the right training and get in touch. Discuss a website for your coaching business or get a free website check."],

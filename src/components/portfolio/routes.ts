@@ -1,8 +1,9 @@
 export type Language = "de" | "en";
-export type PortfolioRoute = "home" | "fitness" | "check" | "thanks";
+export type PortfolioRoute = "home" | "story" | "fitness" | "check" | "thanks";
 
 const paths: Record<PortfolioRoute, string> = {
   home: "/",
+  story: "/ueber-mich/",
   fitness: "/fuer-fitness/",
   check: "/website-check/",
   thanks: "/website-check/danke/",

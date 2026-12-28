@@ -38,7 +38,7 @@ export function PortfolioControls({ lang, route }: { lang: Language; route: Port
         <span>{en ? "Menu" : "Menü"}</span><Menu aria-hidden="true" />
       </button>
       <nav id="portfolio-nav" className={open ? "open" : undefined} aria-label={en ? "Main navigation" : "Hauptmenü"}>
-        <a href={section("beispiel")} onClick={() => setOpen(false)}>{en ? "Client work" : "Kundenprojekte"}</a>
+        <a href={section("projekte")} onClick={() => setOpen(false)}>{en ? "Client work" : "Kundenprojekte"}</a>
         <a href={section("produkte")} onClick={() => setOpen(false)}>{en ? "My products" : "Eigene Produkte"}</a>
         <a href={section("leistungen")} onClick={() => setOpen(false)}>{en ? "Services" : "Leistungen"}</a>
         <a href={section("ueber-mich")} onClick={() => setOpen(false)}>{en ? "About me" : "Über mich"}</a>

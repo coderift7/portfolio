@@ -12,10 +12,12 @@ export default function PortfolioFrame({
   lang,
   route,
   children,
+  className = "",
 }: {
   lang: Language;
   route: PortfolioRoute;
   children: React.ReactNode;
+  className?: string;
 }) {
   const en = lang === "en";
   const home = portfolioHref(lang, "home");
@@ -23,7 +25,7 @@ export default function PortfolioFrame({
   const fitness = portfolioHref(lang, "fitness");
 
   return (
-    <div className={`portfolio ${route}`}>
+    <div className={`portfolio ${route} ${className}`.trim()}>
       <InquiryProvider lang={lang}>
         <GalleryProvider lang={lang}>
           <a className="skip" href="#main">{en ? "Skip to content" : "Zum Inhalt"}</a>
@@ -45,7 +47,7 @@ export default function PortfolioFrame({
               <noscript><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></noscript>
               <nav aria-label={en ? "Footer navigation" : "Fußnavigation"}>
                 <a href={home}>{en ? "Home" : "Startseite"}</a>
-                <a href={home + "#ueber-mich"}>{en ? "About me" : "Über mich"}</a>
+                <a href={portfolioHref(lang, "story")}>{en ? "About me" : "Über mich"}</a>
                 <a href={fitness}>{en ? "For trainers" : "Für Trainer"}</a>
                 <a href={check}>{en ? "Free website check" : "Kostenloser Website-Check"}</a>
                 <a href={siteConfig.briefingUrl} target="_blank" rel="noopener noreferrer">{en ? "Project brief (German)" : "Briefing"}</a>
