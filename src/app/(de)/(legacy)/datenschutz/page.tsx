@@ -245,26 +245,6 @@ export default function Datenschutz() {
             </p>
           </div>
 
-          {/* 13. Website-Entwurf */}
-          <div>
-            <h2 className="text-lg font-semibold text-foreground">13. Kostenloser Website-Entwurf</h2>
-            <p className="mt-2">
-              Wenn Sie einen Entwurf anfordern, verarbeite ich den Namen Ihres Betriebs, Ihren Namen, Ihre E-Mail-Adresse, die Adresse Ihrer jetzigen Website und Ihre Beschreibung. Damit baue ich den Entwurf, schicke Ihnen den Zugang und bearbeite Ihre Rückmeldung. Bestellen Sie, kommen Rechnungsanschrift und Bestelldaten dazu.
-            </p>
-            <p className="mt-2">
-              <strong className="text-foreground">Einsatz von KI:</strong> Beim Bauen nutze ich einen KI-Dienst von Anthropic. Dafür werden öffentlich sichtbare Inhalte Ihrer Website, der Name Ihres Betriebs und Ihre Beschreibung verarbeitet, auch in den USA. Ihren Namen und Ihre E-Mail-Adresse gebe ich dafür nicht ein. Bitte schreiben Sie keine vertraulichen Angaben in die Beschreibung.
-            </p>
-            <p className="mt-2">
-              <strong className="text-foreground">Prüfung:</strong> Eine Person, die mich unterstützt, kann den fertigen Entwurf gegenlesen. Ihre Kontaktdaten sieht sie dabei nicht.
-            </p>
-            <p className="mt-2">
-              <strong className="text-foreground">Speicherdauer:</strong> Nicht bestätigte Anfragen werden nach 24 Stunden gelöscht. Entwürfe und Anfragedaten werden 30 Tage nach Ablauf der Vorschau gelöscht. Wird kein Entwurf ausgeliefert, geschieht das spätestens 60 Tage nach dem zugesagten Termin. Bestellungen bewahre ich so lange auf, wie es das Gesetz verlangt. Zum Schutz vor Missbrauch speichere ich für 24 Stunden einen verschlüsselten Kurzwert Ihrer IP-Adresse. Nach der Anmeldung zur Vorschau wird ein technisch notwendiges Cookie für 12 Stunden gesetzt. E-Mails verschickt Brevo (siehe Abschnitt 11). Brevo erfasst dabei auch, ob eine E-Mail geöffnet wurde.
-            </p>
-            <p className="mt-2 text-sm">
-              Rechtsgrundlage: Vertrag und vorvertragliche Maßnahmen (Art. 6 Abs. 1 S. 1 lit. b DSGVO), für den Schutz vor Missbrauch berechtigtes Interesse (Art. 6 Abs. 1 S. 1 lit. f DSGVO).
-            </p>
-          </div>
-
           {/* 12. Briefing-Formular (Tally) */}
           <div>
             <h2 className="text-lg font-semibold text-foreground">12. Briefing-Formular (Tally)</h2>
@@ -305,6 +285,26 @@ export default function Datenschutz() {
             <p className="mt-3 font-medium text-foreground">Widerruf:</p>
             <p className="mt-1 text-sm">
               Ihre Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie eine formlose E-Mail an <a href="mailto:michael@hoeger.dev">michael@hoeger.dev</a> senden. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.
+            </p>
+          </div>
+
+          {/* 13. Website-Entwurf */}
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">13. Kostenloser Website-Entwurf</h2>
+            <p className="mt-2">
+              Wenn Sie einen Entwurf anfordern, verarbeite ich den Namen Ihres Betriebs, Ihren Namen, Ihre E-Mail-Adresse, die Adresse Ihrer jetzigen Website und Ihre Beschreibung. Damit baue ich den Entwurf, schicke Ihnen den Zugang und bearbeite Ihre Rückmeldung. Bestellen Sie, kommen Rechnungsanschrift und Bestelldaten dazu.
+            </p>
+            <p className="mt-2">
+              <strong className="text-foreground">Einsatz von KI:</strong> Beim Bauen nutze ich einen KI-Dienst von Anthropic. Dafür werden öffentlich sichtbare Inhalte Ihrer Website, der Name Ihres Betriebs und Ihre Beschreibung verarbeitet, auch in den USA. Ihren Namen und Ihre E-Mail-Adresse gebe ich dafür nicht ein. Bitte schreiben Sie keine vertraulichen Angaben in die Beschreibung.
+            </p>
+            <p className="mt-2">
+              <strong className="text-foreground">Prüfung:</strong> Eine Person, die mich unterstützt, kann den fertigen Entwurf gegenlesen. Ihre Kontaktdaten sieht sie dabei nicht.
+            </p>
+            <p className="mt-2">
+              <strong className="text-foreground">Speicherdauer:</strong> Nicht bestätigte Anfragen werden nach 24 Stunden gelöscht. Entwürfe und Anfragedaten werden 30 Tage nach Ablauf der Vorschau gelöscht. Wird kein Entwurf ausgeliefert, geschieht das spätestens 60 Tage nach dem zugesagten Termin. Bestellungen bewahre ich so lange auf, wie es das Gesetz verlangt. Zum Schutz vor Missbrauch speichere ich für 24 Stunden einen verschlüsselten Kurzwert Ihrer IP-Adresse. Nach der Anmeldung zur Vorschau wird ein technisch notwendiges Cookie für 12 Stunden gesetzt. E-Mails verschickt Brevo (siehe Abschnitt 11). Brevo erfasst dabei auch, ob eine E-Mail geöffnet wurde.
+            </p>
+            <p className="mt-2 text-sm">
+              Rechtsgrundlage: Vertrag und vorvertragliche Maßnahmen (Art. 6 Abs. 1 S. 1 lit. b DSGVO), für den Schutz vor Missbrauch berechtigtes Interesse (Art. 6 Abs. 1 S. 1 lit. f DSGVO).
             </p>
           </div>
 
