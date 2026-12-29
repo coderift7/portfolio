@@ -150,7 +150,7 @@ export const copy = {
       button: "Kostenlosen Entwurf anfordern",
       stepList: [
         ["Sie fordern Ihren Entwurf an", "Ihr Betrieb, Ihre E-Mail-Adresse und Ihre jetzige Website, falls es eine gibt. Sie bekommen eine Nachricht und starten den Entwurf mit einem Klick."],
-        ["Ihre neue Website entsteht", "Ich baue sie mit Unterstützung einer KI, danach prüft sie ein Mensch. Ist ein Platz frei, haben Sie nach 24 Stunden Ihren privaten Link mit Passwort. Den genauen Termin sehen Sie schon beim Anfordern."],
+        ["Ihre neue Website entsteht", "Ich baue sie mit Unterstützung einer KI. Bevor Sie sie bekommen, wird sie geprüft und von mir freigegeben. Ist ein Platz frei, haben Sie nach 24 Stunden Ihren privaten Link mit Passwort. Den genauen Termin sehen Sie schon beim Anfordern."],
         ["Sie probieren und entscheiden", "14 Tage lang klicken Sie sich in Ruhe durch und sehen den Endpreis. Gefällt sie Ihnen, bestellen Sie online. Soll etwas anders sein, schreiben Sie es dazu. Wenn nicht, gehen wir freundlich auseinander."],
       ],
       faqs: [
@@ -258,7 +258,7 @@ export const copy = {
       button: "Request my free draft",
       stepList: [
         ["You request your draft", "Your business, your email address and your current website if you have one. You’ll get a message and start the draft with one click."],
-        ["Your new website takes shape", "I build it with the help of AI, then a person checks it. If a place is free, you’ll have your private link and password after 24 hours. You’ll see the exact time when you make your request."],
+        ["Your new website takes shape", "I build it with the help of AI. Before you get it, it’s checked and I approve it. If a place is free, you’ll have your private link and password after 24 hours. You’ll see the exact time when you make your request."],
         ["You try it and decide", "You have 14 days to click around, and you’ll see the final price. If you like it, order online. If something should change, just tell me. If not, we part as friends."],
       ],
       faqs: [
