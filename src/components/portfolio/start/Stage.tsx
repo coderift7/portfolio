@@ -36,8 +36,9 @@ export default function Stage() {
 
   // Entries made before React was ready, collected by the inline script in StartPage.
   useEffect(() => {
-    const early = (form.current as (HTMLFormElement & { early?: { name?: string; trade?: TradeId } }) | null)?.early;
-    if (early?.name) setName(early.name);
+    const early = (window as Window & { startEarly?: { name?: string; trade?: TradeId } }).startEarly;
+    const typed = early?.name || form.current?.querySelector<HTMLInputElement>("#name")?.value;
+    if (typed) setName(typed);
     if (early?.trade) setTrade(early.trade);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, right after hydration
   }, []);
@@ -65,7 +66,9 @@ export default function Stage() {
     };
     place();
 
-    const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const next = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    // Waking up from rest: the time spent resting must not count as movement.
+    const ask = () => { if (!raf) last = performance.now(); next(); };
     // Where the scenes begin and how long each one lasts, in scrolled pixels.
     const track = () => {
       const vh = pinned.clientHeight, length = vh * 0.95;
@@ -82,12 +85,11 @@ export default function Stage() {
       // Small screens may have to scroll before the whole form is in view.
       const need = Math.max(0, HEAD + hero.offsetHeight - innerHeight);
       const u = smooth(clamp((scrolled - need) / (first * 0.75)));
-      const steps = dt * 60;
-      // Real time, not frames: on a slow device the object must not take forever to settle.
+      // Real time, not frames: a push turns the object equally far on slow and fast devices and settles equally fast.
       const settle = Math.min(1, elapsed) * 60;
       // The object sways after loading and comes to rest within five seconds. After that it only reacts.
       const sway = calm || !scene.current ? 0 : 1 - smooth(clamp((now - born - 2800) / 1600));
-      turn += speed * steps;
+      turn += speed * (1 - 0.93 ** settle) / 0.07;
       speed *= 0.93 ** settle;
       if (Math.abs(speed) < 0.0005) speed = 0;
       const turning = !calm && !held && !speed && Math.abs(Math.sin(turn)) > 0.002;
@@ -127,7 +129,7 @@ export default function Stage() {
         dt: calm ? dt : Math.min(0.2, elapsed || 0.016), x: x0 / canvasEl.clientWidth, y: y0 / canvasEl.clientHeight, w: w0, pitch: 0.1,
         spin: -0.3 + drift + (u + spun) * (calm ? 0 : Math.PI * 2) + turn, still: calm, sway,
       });
-      if (more || speed || turning) ask();
+      if (more || speed || turning) next();
     }
     ask();
     redraw.current = ask;
@@ -194,10 +196,16 @@ export default function Stage() {
     // Keyboard and screen reader users reach a control: bring its scene onto the stage.
     stageEl.addEventListener("focusin", (event) => {
       if (hero.contains(event.target as Node)) {
-        // Browsers scroll only as far as needed, which can leave the form faded out. Show it fully.
-        requestAnimationFrame(() => {
+        // Browsers scroll only as far as needed, which can leave the form faded out. Show it fully,
+        // but only if it was out of view on focus: visitors who scroll on afterwards must not be pulled back.
+        const faded = () => {
           const top = stageEl.getBoundingClientRect().top, need = Math.max(0, HEAD + hero.offsetHeight - innerHeight);
-          if (!closed && -top > need + track().first * 0.12) scrollTo({ top: scrollY + top + need, behavior: "instant" });
+          return { top, need, away: -top > need + track().first * 0.12 };
+        };
+        if (!faded().away) return;
+        requestAnimationFrame(() => {
+          const { top, need, away } = faded();
+          if (!closed && away) scrollTo({ top: scrollY + top + need, behavior: "instant" });
         });
         return;
       }

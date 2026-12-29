@@ -23,7 +23,7 @@ const moved = (story: string) => `if(/^#(q-und-doc|lieblingsorte)$/.test(locatio
 const placeExample = `(s=>{const f=document.getElementById("probe"),l=f.previousElementSibling,a=l.offsetTop+l.offsetHeight,b=f.offsetTop;s.setProperty("--y0",(a+b)/2+"px");s.setProperty("--w0",Math.min(innerWidth*.8,(b-a)*.83)/100)})(document.getElementById("stage").style)`;
 
 // Slow phones show the form seconds before React is ready. Remember what is entered until Stage takes over.
-const keepEntries = `(f=>{f.early={};for(const t of["input","click"])f.addEventListener(t,e=>{const i=e.target;if(i.name==="art")f.early.trade=i.value;else if(i.id==="name"&&i.value)f.early.name=i.value})})(document.getElementById("probe"))`;
+const keepEntries = `(s=>{for(const t of["input","click"])document.addEventListener(t,e=>{const i=e.target;if(i.name==="art")s.trade=i.value;else if(i.id==="name")s.name=i.value},true)})(window.startEarly={})`;
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -36,8 +36,9 @@ export default function StartPage({ lang }: { lang: Language }) {
       <HomeSchema lang={lang} />
       <StartProvider lang={lang}>
         <div className="start">
+          <script dangerouslySetInnerHTML={{ __html: keepEntries }} />
           <Stage />
-          <script dangerouslySetInnerHTML={{ __html: moved(portfolioHref(lang, "story")) + placeExample + ";" + keepEntries }} />
+          <script dangerouslySetInnerHTML={{ __html: moved(portfolioHref(lang, "story")) + placeExample }} />
           <div id="weg">
             <Strand />
             <section id="projekte" aria-labelledby="work-heading">

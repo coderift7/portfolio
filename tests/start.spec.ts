@@ -253,6 +253,38 @@ test("the scenes can be used by touch and keyboard and pass the accessibility au
   }
 });
 
+test("a name typed while the page is still starting is kept", async ({ page }) => {
+  test.slow();
+  await page.addInitScript(() => {
+    // Types as soon as the field exists, before any of the page's own scripts can react.
+    new MutationObserver((_, observer) => {
+      const field = document.querySelector<HTMLInputElement>("#name");
+      if (!field) return;
+      observer.disconnect();
+      field.value = "Muster & Söhne";
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto("/");
+  await expect(page.locator(".s1 .wer")).toHaveText("Muster & Söhne");
+  await expect(page.locator("#name")).toHaveValue("Muster & Söhne");
+});
+
+test("scrolling on right after choosing a trade is not undone", async ({ page }) => {
+  await page.goto("/");
+  // The first drawn frame sets the opacity, so the page is ready to react.
+  await expect(page.locator(".held")).toHaveAttribute("style", /opacity/);
+  const [before, after] = await page.evaluate(async () => {
+    document.querySelector<HTMLInputElement>("#branchen input[value=friseur]")!.focus({ preventScroll: true });
+    scrollTo({ top: innerHeight * 2, behavior: "instant" });
+    const start = scrollY;
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return [start, scrollY];
+  });
+  expect(before).toBeGreaterThan(0);
+  expect(after).toBe(before);
+});
+
 test("the enquiry names only what the visitor entered", async ({ page }) => {
   test.slow();
   await withStage(page);
