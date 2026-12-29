@@ -339,7 +339,7 @@ test("entries made before the page is ready are kept", async ({ page }) => {
 const draftUrl = process.env.NEXT_PUBLIC_DRAFT_URL ?? "";
 
 test("the way into the automatic preview follows its switch", async ({ page }) => {
-  for (const [path, button, href] of [["/", "Meine neue Website ansehen", draftUrl], ["/en/", "See my new website", `${draftUrl}?lang=en`]] as const) {
+  for (const [path, button, href] of [["/", "Kostenlosen Entwurf anfordern", draftUrl], ["/en/", "Request my free draft", `${draftUrl}?lang=en`]] as const) {
     await page.goto(path);
     const entries = page.getByRole("link", { name: button });
     if (!draftUrl) {
@@ -348,7 +348,7 @@ test("the way into the automatic preview follows its switch", async ({ page }) =
     }
     await expect(entries).toHaveCount(3);
     for (const entry of await entries.all()) await expect(entry).toHaveAttribute("href", href);
-    await expect(page.locator("#ablauf ol")).toContainText(path === "/" ? "Innerhalb von 24 Stunden nach Ihrer Bestätigung" : "Within 24 hours of your confirmation");
+    await expect(page.locator("#ablauf ol")).toContainText(path === "/" ? "danach prüft sie ein Mensch. Ist ein Platz frei, haben Sie nach 24 Stunden" : "then a person checks it. If a place is free, you’ll have your private link and password after 24 hours");
     // No leftover promise of a personal check before the preview.
     await expect(page.locator("#ablauf")).not.toContainText(/prüfe zuerst|ob ich eine Vorschau|quick look|whether I can build/);
   }

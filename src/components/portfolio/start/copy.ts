@@ -8,7 +8,7 @@ import type { Language } from "../routes";
 export const SHOW_PRICES: boolean = false;
 
 /**
- * Address of the automatic preview service. Empty means switched off: the homepage
+ * Address of the draft request page. Empty means switched off: the homepage
  * then promises a preview only after a personal project check. Set
  * NEXT_PUBLIC_DRAFT_URL at build time once the service behind it is running.
  */
@@ -147,17 +147,17 @@ export const copy = {
       ["Sie entscheiden", "Gefällt sie Ihnen, geht sie nach dem Kauf online, auf Wunsch mit Hosting und Wartung. Wenn nicht, gehen wir freundlich auseinander."],
     ],
     draft: {
-      button: "Meine neue Website ansehen",
+      button: "Kostenlosen Entwurf anfordern",
       stepList: [
-        ["Sie geben Ihre Adresse ein", "Die Adresse Ihrer jetzigen Website und Ihre E-Mail. Sie bekommen eine Nachricht und starten den Entwurf mit einem Klick."],
-        ["Ihre neue Website entsteht", "Eine KI baut aus Ihren Inhalten eine komplette Website, danach wird sie geprüft. Innerhalb von 24 Stunden nach Ihrer Bestätigung bekommen Sie den privaten Link mit Benutzername und Passwort per E-Mail."],
-        ["Sie probieren und entscheiden", "Klicken Sie sich in Ruhe durch. Gefällt sie Ihnen, bestellen Sie online, auf Wunsch mit Hosting und Wartung. Wenn nicht, gehen wir freundlich auseinander."],
+        ["Sie fordern Ihren Entwurf an", "Ihr Betrieb, Ihre E-Mail-Adresse und Ihre jetzige Website, falls es eine gibt. Sie bekommen eine Nachricht und starten den Entwurf mit einem Klick."],
+        ["Ihre neue Website entsteht", "Ich baue sie mit Unterstützung einer KI, danach prüft sie ein Mensch. Ist ein Platz frei, haben Sie nach 24 Stunden Ihren privaten Link mit Passwort. Den genauen Termin sehen Sie schon beim Anfordern."],
+        ["Sie probieren und entscheiden", "14 Tage lang klicken Sie sich in Ruhe durch und sehen den Endpreis. Gefällt sie Ihnen, bestellen Sie online. Soll etwas anders sein, schreiben Sie es dazu. Wenn nicht, gehen wir freundlich auseinander."],
       ],
       faqs: [
         ["Kostet mich die Vorschau etwas?", "Nein. Sie sehen Ihre komplette Website und entscheiden erst danach, ob Sie sie kaufen."],
-        ["Was ist, wenn ich noch keine Website habe?", "Dann schreiben Sie mir kurz, was Sie machen. Ich melde mich persönlich."],
+        ["Was ist, wenn ich noch keine Website habe?", "Kein Problem. Lassen Sie das Feld leer und beschreiben Sie in zwei, drei Sätzen, was Sie machen."],
       ],
-      text: "Geben Sie die Adresse ein und probieren Sie aus, wie Ihre neue Website aussehen kann. Komplett, privat und kostenlos.",
+      text: "Fordern Sie Ihren Entwurf an und probieren Sie aus, wie Ihre neue Website aussehen kann. Komplett, privat und kostenlos.",
     },
     about: "Hallo, ich bin Michael.",
     aboutAlt: "Michael Höger lächelt am Schreibtisch vor zwei Bildschirmen",
@@ -255,17 +255,17 @@ export const copy = {
       ["You decide", "If you like it, it goes online once you’ve bought it, with hosting and maintenance if you want. If not, we part as friends."],
     ],
     draft: {
-      button: "See my new website",
+      button: "Request my free draft",
       stepList: [
-        ["You enter your address", "The address of your current website and your email. You’ll get a message and start the draft with one click."],
-        ["Your new website takes shape", "An AI turns your content into a complete website, then it gets checked. Within 24 hours of your confirmation you’ll receive the private link, username and password by email."],
-        ["You try it and decide", "Take your time and click around. If you like it, order online, with hosting and maintenance if you want. If not, we part as friends."],
+        ["You request your draft", "Your business, your email address and your current website if you have one. You’ll get a message and start the draft with one click."],
+        ["Your new website takes shape", "I build it with the help of AI, then a person checks it. If a place is free, you’ll have your private link and password after 24 hours. You’ll see the exact time when you make your request."],
+        ["You try it and decide", "You have 14 days to click around, and you’ll see the final price. If you like it, order online. If something should change, just tell me. If not, we part as friends."],
       ],
       faqs: [
         ["Do I pay for the preview?", "No. You’ll see your complete website and only then decide whether to buy it."],
-        ["What if I don’t have a website yet?", "Then tell me briefly what you do. I’ll get back to you personally."],
+        ["What if I don’t have a website yet?", "No problem. Leave the field empty and describe in two or three sentences what you do."],
       ],
-      text: "Enter the address and try out what your new website could look like. Complete, private and free.",
+      text: "Request your draft and try out what your new website could look like. Complete, private and free.",
     },
     about: "Hi, I’m Michael.",
     aboutAlt: "Michael Höger smiling at his desk in front of two screens",

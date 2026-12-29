@@ -26,7 +26,10 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_META_PIXEL_ID: ${{ secrets.NEXT_PUBLIC_META_PIXEL_ID }}
+          NEXT_PUBLIC_DRAFT_URL: https://hoeger.dev/entwurf/
       - run: npm test
+        env:
+          NEXT_PUBLIC_DRAFT_URL: https://hoeger.dev/entwurf/
 
       # Lighthouse runs against the local production build in out/ (see
       # staticDistDir in lighthouserc*.json), so budgets gate the deploy.

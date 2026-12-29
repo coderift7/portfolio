@@ -73,7 +73,8 @@ export default function Datenschutz() {
             <p className="mt-3 font-medium text-foreground">Empfänger / Kategorien von Empfängern:</p>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
               <li><strong className="text-foreground">Hetzner Online GmbH</strong> — Infrastruktur für Webseite, Website-Check und selbst betriebenes Umami (siehe Abschnitte 4 und 8)</li>
-              <li><strong className="text-foreground">Brevo / Sendinblue SAS</strong> — Versand des Website-Reports (siehe Abschnitt 11)</li>
+              <li><strong className="text-foreground">Brevo / Sendinblue SAS</strong> — Versand des Website-Reports und der E-Mails zum Website-Entwurf (siehe Abschnitte 11 und 13)</li>
+              <li><strong className="text-foreground">Anthropic</strong> — KI-Dienst für den Website-Entwurf (siehe Abschnitt 13)</li>
               <li><strong className="text-foreground">Meta Platforms Ireland Limited</strong> — Werbemessung nur nach Einwilligung (siehe Abschnitt 9)</li>
               <li><strong className="text-foreground">Tally Forms BV</strong> — Anbieter des Briefing-Formulars (siehe Abschnitt 12)</li>
             </ul>
@@ -244,6 +245,26 @@ export default function Datenschutz() {
             </p>
           </div>
 
+          {/* 13. Website-Entwurf */}
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">13. Kostenloser Website-Entwurf</h2>
+            <p className="mt-2">
+              Wenn Sie einen Entwurf anfordern, verarbeite ich den Namen Ihres Betriebs, Ihren Namen, Ihre E-Mail-Adresse, die Adresse Ihrer jetzigen Website und Ihre Beschreibung. Damit baue ich den Entwurf, schicke Ihnen den Zugang und bearbeite Ihre Rückmeldung. Bestellen Sie, kommen Rechnungsanschrift und Bestelldaten dazu.
+            </p>
+            <p className="mt-2">
+              <strong className="text-foreground">Einsatz von KI:</strong> Beim Bauen nutze ich einen KI-Dienst von Anthropic. Dafür werden öffentlich sichtbare Inhalte Ihrer Website, der Name Ihres Betriebs und Ihre Beschreibung verarbeitet, auch in den USA. Ihren Namen und Ihre E-Mail-Adresse gebe ich dafür nicht ein. Bitte schreiben Sie keine vertraulichen Angaben in die Beschreibung.
+            </p>
+            <p className="mt-2">
+              <strong className="text-foreground">Prüfung:</strong> Eine Person, die mich unterstützt, kann den fertigen Entwurf gegenlesen. Ihre Kontaktdaten sieht sie dabei nicht.
+            </p>
+            <p className="mt-2">
+              <strong className="text-foreground">Speicherdauer:</strong> Nicht bestätigte Anfragen werden nach 24 Stunden gelöscht. Entwürfe und Anfragedaten werden 30 Tage nach Ablauf der Vorschau gelöscht. Wird kein Entwurf ausgeliefert, geschieht das spätestens 60 Tage nach dem zugesagten Termin. Bestellungen bewahre ich so lange auf, wie es das Gesetz verlangt. Zum Schutz vor Missbrauch speichere ich für 24 Stunden einen verschlüsselten Kurzwert Ihrer IP-Adresse. Nach der Anmeldung zur Vorschau wird ein technisch notwendiges Cookie für 12 Stunden gesetzt. E-Mails verschickt Brevo (siehe Abschnitt 11).
+            </p>
+            <p className="mt-2 text-sm">
+              Rechtsgrundlage: Vertrag und vorvertragliche Maßnahmen (Art. 6 Abs. 1 S. 1 lit. b DSGVO), für den Schutz vor Missbrauch berechtigtes Interesse (Art. 6 Abs. 1 S. 1 lit. f DSGVO).
+            </p>
+          </div>
+
           {/* 12. Briefing-Formular (Tally) */}
           <div>
             <h2 className="text-lg font-semibold text-foreground">12. Briefing-Formular (Tally)</h2>
@@ -287,9 +308,9 @@ export default function Datenschutz() {
             </p>
           </div>
 
-          {/* 13. Beschwerderecht */}
+          {/* 14. Beschwerderecht */}
           <div>
-            <h2 className="text-lg font-semibold text-foreground">13. Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO)</h2>
+            <h2 className="text-lg font-semibold text-foreground">14. Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO)</h2>
             <p className="mt-2">
               Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen die DSGVO verstößt, haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren — insbesondere in dem Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.
             </p>
@@ -303,9 +324,9 @@ export default function Datenschutz() {
             </p>
           </div>
 
-          {/* 14. Aktualität */}
+          {/* 15. Aktualität */}
           <div>
-            <h2 className="text-lg font-semibold text-foreground">14. Aktualität und Änderungen dieser Datenschutzerklärung</h2>
+            <h2 className="text-lg font-semibold text-foreground">15. Aktualität und Änderungen dieser Datenschutzerklärung</h2>
             <p className="mt-2 text-sm">
               Diese Datenschutzerklärung ist aktuell gültig und hat den Stand September 2026. Durch die Weiterentwicklung der Webseite oder aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung anzupassen. Die jeweils aktuelle Fassung kann jederzeit auf dieser Seite abgerufen werden.
             </p>
