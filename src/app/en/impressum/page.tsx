@@ -14,7 +14,7 @@ export default function EnglishLegalNotice() {
         <a href="/en/" className="legal-back">← Back to home</a>
         <h1>Legal notice</h1>
         <p>English translation for information only. <a lang="de" href="/impressum/">Deutsches Original</a></p>
-        <p className="legal-meta">Information pursuant to Section 5 TMG · As of April 2026</p>
+        <p className="legal-meta">Information pursuant to Section 5 DDG · As of December 2026</p>
 
         <h2>Service provider</h2>
         <p>
@@ -28,7 +28,10 @@ export default function EnglishLegalNotice() {
           Email: <a href="mailto:michael@hoeger.dev">michael@hoeger.dev</a>
         </p>
 
-        <h2>Responsible for the content under Section 55 (2) RStV</h2>
+        <h2>VAT identification number</h2>
+        <p>DE370166650 (Section 27a of the German VAT Act)</p>
+
+        <h2>Responsible for the content under Section 18 (2) MStV</h2>
         <p>
           Michael Höger<br />
           Johann-Boppe-Str. 19<br />
@@ -37,7 +40,7 @@ export default function EnglishLegalNotice() {
 
         <h2>Liability for content</h2>
         <p>
-          The content of these pages was prepared with the greatest care. However, I cannot guarantee that the content is accurate, complete or up to date. As a service provider, I am responsible for my own content on these pages under general law pursuant to Section 7 (1) TMG. Under Sections 8 to 10 TMG, however, as a service provider I am not obliged to monitor third-party information transmitted or stored, or to investigate circumstances indicating unlawful activity.
+          The content of these pages was prepared with the greatest care. However, I cannot guarantee that the content is accurate, complete or up to date. I am responsible for my own content on these pages under general law. Under Article 8 of Regulation (EU) 2022/2065 (Digital Services Act), however, as a service provider I am not obliged to monitor third-party information transmitted or stored, or to investigate circumstances indicating unlawful activity.
         </p>
 
         <h2>Liability for links</h2>
