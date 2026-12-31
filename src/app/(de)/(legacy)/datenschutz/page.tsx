@@ -40,7 +40,7 @@ export default function Datenschutz() {
       <div className="legal-container px-5 pt-28 pb-24">
         <Link href="/" className="legal-back">← Zurück zur Startseite</Link>
         <h1>Datenschutzerklärung</h1>
-        <p className="legal-meta">Stand: September 2026</p>
+        <p className="legal-meta">Stand: Dezember 2026</p>
         <div className="mt-6 space-y-8">
 
           {/* 1. Verantwortlicher */}
@@ -163,6 +163,32 @@ export default function Datenschutz() {
             <p className="mt-2 text-sm">
               Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 S. 1 lit. a DSGVO). Sie können sie jederzeit über „Cookie-Einstellungen“ im Footer mit Wirkung für die Zukunft widerrufen. Bereits geladene Skripte werden spätestens beim nächsten Seitenaufruf nicht erneut geladen.
             </p>
+          </div>
+
+          {/* 8a. Own page view totals */}
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">8a. Zählung der Seitenaufrufe (ohne Cookies)</h2>
+            <p className="mt-2">
+              Ich zähle, wie oft und zu welchen Uhrzeiten die Seiten dieser Website geöffnet werden. War eine Seite zwei Sekunden lang zu sehen, sendet Ihr Browser die Adresse der Seite und eine grobe Herkunft an diese Website, zum Beispiel „Instagram“, „Google“ oder „direkt“. Um die Herkunft zu bestimmen, liest ein Skript der Seite die Adresse der Seite aus, von der Sie kommen. Diese vollständige Adresse wird nicht an den Zähler gesendet. Diese Zählung ist unabhängig von Umami und kommt ohne Einwilligung aus.
+            </p>
+            <p className="mt-2">
+              Gespeichert werden nur Summen je Stunde, Seite und Herkunft. Sie enthalten keine IP-Adresse, keine Browserangaben und keine Kennung. Der Server verarbeitet Ihre IP-Adresse nur, um die Anfrage zu übertragen und Missbrauch abzuwehren. Der Zähler speichert sie nicht. Dafür werden keine Cookies gesetzt, und auf Ihrem Gerät wird nichts gespeichert. Die Summen bleiben auf dem in Abschnitt 4 genannten eigenen Server und werden nach 400 Tagen gelöscht.
+            </p>
+            <p className="mt-2">
+              Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist zu erkennen, welche Seiten wann gelesen werden, und die Website zu verbessern. Ist in Ihrem Browser Do Not Track oder Global Privacy Control eingeschaltet, wird nichts gezählt.
+            </p>
+            <div lang="en">
+              <p className="mt-3 font-medium text-foreground">Counting page views (English)</p>
+              <p className="mt-2">
+                I count how often the pages of this site are opened and at what times of day. When a page has been on screen for two seconds, your browser sends the page address and a rough source to this site, for example “Instagram”, “Google” or “direct”. To work out the source, a script on the page reads the address of the page you came from. That full address is not sent to the counter.
+              </p>
+              <p className="mt-2">
+                Only totals per hour, page and source are stored. They contain no IP address, no browser details and no identifier. The server processes your IP address only to transmit the request and to stop abuse, and the counter does not store it. No cookies are set for this and nothing is stored on your device. The totals stay on my own server and are deleted after 400 days.
+              </p>
+              <p className="mt-2">
+                The legal basis is Art. 6(1)(f) GDPR. The legitimate interest is to see which pages are read and when, and to improve the site. If Do Not Track or Global Privacy Control is switched on in your browser, nothing is counted.
+              </p>
+            </div>
           </div>
 
           {/* 9. Meta Pixel */}
@@ -328,7 +354,7 @@ export default function Datenschutz() {
           <div>
             <h2 className="text-lg font-semibold text-foreground">15. Aktualität und Änderungen dieser Datenschutzerklärung</h2>
             <p className="mt-2 text-sm">
-              Diese Datenschutzerklärung ist aktuell gültig und hat den Stand September 2026. Durch die Weiterentwicklung der Webseite oder aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung anzupassen. Die jeweils aktuelle Fassung kann jederzeit auf dieser Seite abgerufen werden.
+              Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Dezember 2026. Durch die Weiterentwicklung der Webseite oder aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung anzupassen. Die jeweils aktuelle Fassung kann jederzeit auf dieser Seite abgerufen werden.
             </p>
           </div>
 

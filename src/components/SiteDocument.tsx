@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import CookieBanner from "@/components/CookieBanner";
 import MetaPixel from "@/components/MetaPixel";
 import Analytics from "@/components/Analytics";
+import VisitCounter from "@/components/VisitCounter";
 import ScrollTrackerLoader from "@/components/ScrollTrackerLoader";
 import { siteUrl } from "@/config/site";
 
@@ -103,6 +104,7 @@ export default function SiteDocument({
         <CookieBanner lang={lang} />
         <MetaPixel />
         <Analytics />
+        <VisitCounter />
         <ScrollTrackerLoader />
       </body>
     </html>
